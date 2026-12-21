@@ -1,0 +1,46 @@
+# NEXUS 0.18.1 — security and privacy
+
+## Trust boundary
+
+NEXUS is an unsigned Windows desktop program running with the current user's permissions. Keep the release and user data in private folders. A checksum confirms a match to an expected file only when you trust the reference. It does not verify publisher identity. The application requests ordinary user execution. There is no requirement to take ownership of protected game folders or install a service.
+
+The main risks are untrusted files and shell targets, other processes under the same account, unintended disclosure of private backups, and assumptions about what connectivity indicators establish. Windows, drivers, audio providers, image decoders, fonts and the programs launched from shortcuts are separate trust dependencies.
+
+## Information that can leave the PC
+
+| Trigger | Destination and content | How to control it |
+|---|---|---|
+| Live weather and Refresh now | HTTPS GET to api.open-meteo.com on port 443 with latitude, longitude and weather variables. Each enabled location can generate requests. | Disable live weather or individual additional locations. Normal refresh is 15–120 minutes. Failures may retry after 1 and 5 minutes. |
+| Location search | HTTPS GET to geocoding-api.open-meteo.com on port 443 with the entered search term and query options. | Use advanced manual location fields to avoid a search. Enabling weather still sends coordinates. |
+| Windows location | Windows geolocation supplies the primary position subject to Windows permissions. Windows controls provider activity. | Review Windows location permissions. An automatic detection attempt is scheduled about every 30 minutes while eligible. Permission denial suspends primary weather. |
+| Network latency, loss, jitter or status | IPv4 ICMP echo to the selected 1.1.1.1, 8.8.8.8 or 9.9.9.9 with a fixed NEXUS payload. The normal minimum interval is 2 or 5 seconds by profile. | Disable network telemetry to stop this worker. A hidden ping field alone may leave other probe-dependent metrics active. |
+| Opening a shortcut, media source or attribution link | Windows and the chosen handler receive the target and applicable arguments. URLs can lead to external services. | Review targets and arguments before opening. Browser history and launched applications have separate policies. |
+
+Remote hosts can observe source IP and timing. WinHTTP requests use HTTPS with bounded response handling and automatic redirects disabled. The network counter reads interface statistics without inspecting traffic contents. No dedicated analytics, note synchronisation, crash-upload client or incoming network listener was identified in the application code reviewed.
+
+## Local information and actions
+
+- **Memoir** stores readable UTF-8 note text and titles without application encryption. It bounds input, checks the note folder and files for reparse points and uses create-new temporary files and per-file replacement. A crash can leave temporary text. The index and bodies are separate writes. These checks do not prevent all races or access from the same account.
+- **Memoir formatting** uses the Windows System32 RichEdit control. Stored text enters through a Unicode text stream. Paste requests target Unicode text and OLE drag-and-drop is disabled. No external RTF or HTML parser is added. Optional .fmt files contain a text consistency checksum and per-position style codes. They reveal text length and formatting patterns. The checksum detects accidental mismatches and does not authenticate content. A malformed or mismatched file falls back to unformatted text. The most recently deleted note is retained in process memory for Undo until replaced, restored, Memoir is disabled or NEXUS exits. Deletion is not secure erasure. No new network destination or elevated permission is introduced.
+- **Settings and profiles** can expose location coordinates, paths, game identities, shortcuts, arguments and device names. Do not use shortcut arguments for secrets. Removing an entry may leave old keys or backups. Inspect exported INIs before sharing. Keep sensitive notes in a store designed for secrets.
+- **Resonance** reads audio device and session information, meter levels, media metadata and thumbnails. The reviewed microphone meter uses a scalar peak reading. No microphone recording or audio upload path was found. Audio actions can change Windows or per-app routing, volume and mute state. These changes may survive exit.
+- **Vitals** reads processor, memory, graphics, storage and network statistics. Driver access may fail. The usage file contains aggregates. No per-site or packet history is recorded by the counter. Wi-Fi quality uses Windows WLAN information when requested. The overlay consumes the existing sample. A missing reply cannot prove loss of internet service.
+- **Gaming** uses foreground windows, limited process queries, local game library metadata, registry information and packaged app identities. Saved rules are local and can identify installed games. Discovery can include ordinary applications. Manual mode is tied to a window. Recognition controls visibility only. No injection, process-memory reading, anti-cheat bypass or elevation is needed.
+- **Desktop** reads local images, derives colours, caches fingerprints and can change the Windows wallpaper. Imported files may include identifying names and metadata. Review fonts, images, profiles and executable targets before using them. File checks cannot establish that a file or shell handler is safe.
+- **Keyboard and clipboard** use registered combinations and user-directed actions such as copying Meridian times. NEXUS does not install a general keyboard hook for shortcut recording. Clipboard history, cloud sync, screen capture, paging, backups and system crash dumps may retain content outside the app.
+- **Launchpad** opens configured targets through Windows Shell. Local validation and warnings cannot guarantee trusted execution. Keep the installation and referenced targets out of folders writable by untrusted users. Failed launches log the time, shortcut number and error code.
+
+## Controls and limitations
+
+The build uses stack protection, address randomisation and non-executable data protections. System library search is restricted at startup, with explicit optional driver lookup paths. These measures do not cover every startup dependency or protect a compromised Windows account. The app has no independent vault or secure deletion mechanism.
+
+**System colour and connectivity.** Windows accent reads the system UI colour through WinRT. It does not write Windows personalisation preferences. A short notification timer batches colour changes. NEXUS saves the palette choice in the existing visual settings. The swatch value stays in memory. Wallpaper-aware contrast can still read the local image independently.
+
+The network worker queries Windows Network List Manager through COM. Windows controls its own connectivity assessment and may perform checks independently of NEXUS. This release adds no application probe endpoints or HTTP connectivity requests. The VPN heuristic examines adapter descriptions and aliases already present in the local interface table. It stores no adapter names in the usage snapshot. Never rely on this indicator to establish that a VPN protects a particular connection.
+
+This release adds no new background worker, persistent store or requested privilege. Active routes can differ from a game's own path, especially with VPNs or IPv6. Additional signal quality is displayed only if already obtained. Security review here covers source, binary structure and simulations. It does not certify actual Windows traffic, third-party components or absence of vulnerabilities.
+
+The Memoir tooltip uses fixed action descriptions. It does not copy note text, tab titles or clipboard data. Its popup does not activate or register a global input hook. The Fold icon is embedded during compilation. AXIOM uses the existing settings and asset paths.
+
+For every storage location, see [Where your data lives](USER_GUIDE.md#where-your-data-lives). Back up the closed data folder privately. Disable startup before removal, restore Windows device and wallpaper preferences if desired, and remove private exports and backup copies separately. When reporting a problem, redact paths, usernames, coordinates, game identities and note contents. Share only the minimum relevant error message.
+
