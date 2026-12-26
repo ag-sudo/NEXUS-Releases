@@ -1,9 +1,15 @@
 # Release history
 
-The first public distribution is planned for v0.18.1. Earlier entries describe historical application versions; they are not necessarily available for public download.
+The first public beta was v0.18.1. Versions 0.19.0 through 0.20.1 were intermediate development builds; they are not separate public releases.
 
 | Release | Highlights |
 | --- | --- |
+| 0.20.2 | Resonance hover repaint bounds and diagnostics, Horizon weather refresh recovery and the theme-aware Vitals VPN card. Unsigned beta. |
+| 0.20.1 | Stack recovery, consistent snapping, fixed Resonance width, gradient and hover rendering, sidebar icons, route-aware VPN status and local diagnostic captures. Unsigned test beta. |
+| 0.20.0 | Local icon matching and imports, 159 monochrome symbols, three Launchpad tabs, application rules, output gradient and unified tab snapping. Unsigned test beta. |
+| 0.19.2 | Shared tab snapping, central locks, explicit game exclusions and desktop-only Vesper with coverage checks. Test build. |
+| 0.19.1 | Vesper tab and panel fades, drag positioning across edges, idle opacity and position lock. Test build. |
+| 0.19.0 | Vesper power pull tab with confirmation, a cancellable countdown and Windows Update checks. Test build. |
 | 0.18.1 | Memoir hover tips, Fold application icon and AXIOM display name. |
 | 0.18.0 | Memoir formatting, inline rename, duplicate and undo delete. |
 | 0.17.0 | Windows accent mode and clearer Wi-Fi and Ethernet connectivity status. |
@@ -19,4 +25,3 @@ The first public distribution is planned for v0.18.1. Earlier entries describe h
 | 0.11.0 | Memoir scratchpad and monthly network usage tracking. |
 
 See the [current release notes](docs/RELEASE_NOTES.md) for upgrade details.
-

@@ -1,4 +1,4 @@
-# NEXUS 0.18.1 — security and privacy
+# NEXUS 0.20.2 security and privacy
 
 ## Trust boundary
 
@@ -25,10 +25,28 @@ Remote hosts can observe source IP and timing. WinHTTP requests use HTTPS with b
 - **Settings and profiles** can expose location coordinates, paths, game identities, shortcuts, arguments and device names. Do not use shortcut arguments for secrets. Removing an entry may leave old keys or backups. Inspect exported INIs before sharing. Keep sensitive notes in a store designed for secrets.
 - **Resonance** reads audio device and session information, meter levels, media metadata and thumbnails. The reviewed microphone meter uses a scalar peak reading. No microphone recording or audio upload path was found. Audio actions can change Windows or per-app routing, volume and mute state. These changes may survive exit.
 - **Vitals** reads processor, memory, graphics, storage and network statistics. Driver access may fail. The usage file contains aggregates. No per-site or packet history is recorded by the counter. Wi-Fi quality uses Windows WLAN information when requested. The overlay consumes the existing sample. A missing reply cannot prove loss of internet service.
-- **Gaming** uses foreground windows, limited process queries, local game library metadata, registry information and packaged app identities. Saved rules are local and can identify installed games. Discovery can include ordinary applications. Manual mode is tied to a window. Recognition controls visibility only. No injection, process-memory reading, anti-cheat bypass or elevation is needed.
+- **Application rules** uses foreground windows, limited process queries, local game library metadata, registry information and packaged app identities. Saved rules are local and can identify installed games. Discovery can include ordinary applications. Manual mode is tied to a window. Automatic discovery affects the Vitals overlay. Tab suppression uses explicit game registrations or manual selection. Resonance retains its own application list. No injection, process-memory reading, anti-cheat bypass or elevation is needed.
 - **Desktop** reads local images, derives colours, caches fingerprints and can change the Windows wallpaper. Imported files may include identifying names and metadata. Review fonts, images, profiles and executable targets before using them. File checks cannot establish that a file or shell handler is safe.
 - **Keyboard and clipboard** use registered combinations and user-directed actions such as copying Meridian times. NEXUS does not install a general keyboard hook for shortcut recording. Clipboard history, cloud sync, screen capture, paging, backups and system crash dumps may retain content outside the app.
 - **Launchpad** opens configured targets through Windows Shell. Local validation and warnings cannot guarantee trusted execution. Keep the installation and referenced targets out of folders writable by untrusted users. Failed launches log the time, shortcut number and error code.
+
+## Launchpad artwork
+
+NEXUS does not request online favicons or contact domains during matching. A match is cosmetic. Inspect the actual target and arguments before saving or launching. Local version metadata and icons can be misleading. Use trusted inputs. The system file picker and Windows shell have their own behaviour.
+
+Direct file inspection is limited to fixed-drive paths with checks for reparse points, offline files and device syntax. Local shortcut inspection reads the LinkInfo block without asking the shell to execute or resolve the target. Image imports use a 2 MiB byte limit, PNG dimensions up to 2048 × 2048 and a limited ICO frame reader. The SVG subset allows a root, filled paths with M/L/H/V/C/Q/Z commands, rectangles and circles with up to 64 shapes. It uses a bounded geometry reader without a browser, network resolver or scripting engine. General SVG features such as text, strokes, transforms, image links, arcs and scripting are unsupported. Windows GDI+ decodes PNG and draws the coverage masks. Unsupported artwork may be rejected or simplified. Keep Windows updated.
+
+The app stores unencrypted masks locally. They can reveal which software you use. Removing a shortcut does not delete a shared mask. Delete unused masks in Custom. Never send an entire settings backup as a bug report. See the [user guide](USER_GUIDE.md#17-back-up-restore-and-remove) for safe rollback.
+
+## Vesper power actions
+
+Vesper checks visible window rectangles and asks Windows which window is at several points on the panel. This does not capture screen pixels or application content. The checks can miss brief or narrow overlaps. Use Cancel explicitly to stop a pending request.
+
+Power actions can interrupt work. Save changes before confirming. The confirmation step protects against accidental clicks. Another process running under the same account may still simulate input. Vesper exposes no new command-line operation, network endpoint or persistent scheduled task.
+
+The widget uses a transient read-only Windows Update status query. It sends no update search or download request. Windows handles any update installation after a confirmed handoff. No action or countdown survives exit. A session notification subscription must succeed before an action can be armed. A lock, session transition or system suspend notification clears the request. OS-initiated restarts are independent.
+
+The app runs as the caller. When the timer expires and checks pass, Vesper temporarily enables the caller’s existing SeShutdownPrivilege on a thread token, then reverts. It never requests elevation or force-closes applications. A failed request has no alternate action or automatic retry. Session monitoring and sleep libraries load from System32. Windows policy and hardware determine the outcome. Cancel is available only before handoff.
 
 ## Controls and limitations
 
@@ -38,9 +56,16 @@ The build uses stack protection, address randomisation and non-executable data p
 
 The network worker queries Windows Network List Manager through COM. Windows controls its own connectivity assessment and may perform checks independently of NEXUS. This release adds no application probe endpoints or HTTP connectivity requests. The VPN heuristic examines adapter descriptions and aliases already present in the local interface table. It stores no adapter names in the usage snapshot. Never rely on this indicator to establish that a VPN protects a particular connection.
 
-This release adds no new background worker, persistent store or requested privilege. Active routes can differ from a game's own path, especially with VPNs or IPv6. Additional signal quality is displayed only if already obtained. Security review here covers source, binary structure and simulations. It does not certify actual Windows traffic, third-party components or absence of vulnerabilities.
+Active routes can differ from a game's own path, especially with VPNs or IPv6. Additional signal quality is displayed only if already obtained. Security review here covers source, binary structure and simulations. It does not certify actual Windows traffic, third-party components or absence of vulnerabilities.
 
 The Memoir tooltip uses fixed action descriptions. It does not copy note text, tab titles or clipboard data. Its popup does not activate or register a global input hook. The Fold icon is embedded during compilation. AXIOM uses the existing settings and asset paths.
 
-For every storage location, see [Where your data lives](USER_GUIDE.md#where-your-data-lives). Back up the closed data folder privately. Disable startup before removal, restore Windows device and wallpaper preferences if desired, and remove private exports and backup copies separately. When reporting a problem, redact paths, usernames, coordinates, game identities and note contents. Share only the minimum relevant error message.
+For every storage location, see **Where your data lives** in USER_GUIDE.md. Back up the closed data folder privately. Disable startup before removal, restore Windows device and wallpaper preferences if desired, and remove private exports and backup copies separately. When reporting a problem, redact paths, usernames, coordinates, game identities and note contents. Share only the minimum relevant error message.
 
+## Interaction data in 0.20.1
+
+Timed capture starts disabled. Aggregates remain in process memory. The capture path records no pointer coordinates, keys, window titles, screenshots, note content or application identities. It creates no files or network requests. The existing launch error log is separate. A locally displayed VPN tooltip can contain a truncated adapter alias or description. Crop it out of shared screenshots if sensitive. A route label cannot certify encryption, anonymity or a particular application's routing.
+
+## Changes in 0.20.2
+
+During an ordinary Windows location recheck, Horizon may send the previous detected city-scale coordinates to its existing forecast endpoint. It defers when awaiting permission. Windows denial clears primary weather and prevents further primary lookups while denied. Previously sent requests cannot be recalled. Refresh timestamps, deferral reasons and paint totals stay in memory. The new tooltip uses the existing adapter sample and performs no additional connection test.

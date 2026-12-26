@@ -1,142 +1,376 @@
-# NEXUS 0.18.1 user guide
+# NEXUS — User guide
 
-Windows 11 x64 · Portable, unsigned preview
+**Version 0.20.2 Beta · Windows 11 x64 · 2AM Tools**
 
-## Start here
+NEXUS is a lightweight collection of desktop tools: a clock, weather, calendar, shortcut dock, computer and network monitor, audio controls, notes, and power controls. Choose the widgets you want, arrange them on your Windows desktop, and personalise them with themes, wallpapers and your own layout.
 
-For a first install, extract the complete portable ZIP to a writable folder you control. Keep **bin** beside **assets**. Start `NEXUS\bin\NEXUS.exe` as your normal Windows user. Open Control Centre from the tray. Launching the same app again opens its controls. Use **About** to confirm the version.
+> **Before you start:** NEXUS is an unsigned beta created using AI, including AI-generated code and artwork. Unexpected behaviour, inaccurate readings and loss of notes or settings are possible. Keep backups. Do not disable Windows or antivirus security to run it. Do not rely on NEXUS for critical monitoring or as your only copy of important information.
 
-To upgrade from 0.18.0, save any open notes, exit through the tray and back up the data folder below. Copy the entire previous installation, then merge the update's NEXUS folder into that copy, replacing matching files. Keep the existing assets. Alternatively, extract the portable release separately. All copies normally use the same data. If you move the executable, turn Start with Windows off and back on from the new location.
+## Contents
 
-## Changes in 0.18.1
+- [Install, update and start](#1-install-update-and-start)
+- [Find your way around](#2-find-your-way-around)
+- [Arrange your desktop](#3-arrange-your-desktop)
+- [Make NEXUS yours](#4-make-nexus-yours)
+- [Horizon — Time and weather](#5-horizon--time-and-weather)
+- [Meridian — Time reference](#6-meridian--time-reference)
+- [Almanac — Calendar](#7-almanac--calendar)
+- [Launchpad — Shortcuts](#8-launchpad--shortcuts)
+- [Vitals — System and network health](#9-vitals--system-and-network-health)
+- [Resonance — Audio](#10-resonance--audio)
+- [Memoir — Notes](#11-memoir--notes)
+- [Vesper — Power controls](#12-vesper--power-controls)
+- [Gaming and application rules](#13-gaming-and-application-rules)
+- [Keyboard shortcuts and diagnostics](#14-keyboard-shortcuts-and-diagnostics)
+- [Privacy and safety](#15-privacy-and-safety)
+- [Where your data lives](#16-where-your-data-lives)
+- [Back up, restore and remove](#17-back-up-restore-and-remove)
+- [Troubleshooting](#18-troubleshooting)
 
-The turquoise Fold icon identifies NEXUS. The same icon appears across themes. Windows shortcuts that use the executable icon can retain a cached image. If a shortcut still shows the old icon after relaunch, check its target and re-pin it if necessary. Custom shortcut icons are left alone.
+## 1. Install, update and start
 
-**AXIOM** is the first theme, previously called NEXUS. Your palette, wallpapers, profile choices and schedules use the same stored keys. Keep folders and catalog entries named `nexus` as they are.
+### First installation
 
-## Where your data lives
+1. Download the **full portable ZIP** and SHA-256 checksum file from the [official NEXUS releases](https://github.com/ag-sudo/NEXUS-Releases/releases). Do not use GitHub's automatically generated Source code archives.
+2. In the folder containing the download, open PowerShell and run:
+   ```powershell
+   Get-FileHash -Algorithm SHA256 .\NEXUS_v0.20.2_public_portable.zip
+   ```
+   Compare the complete result to the published checksum. Stop on a mismatch. A checksum verifies integrity, not publisher identity.
+3. Extract the entire archive into a folder you control, for example Documents\NEXUS-0.20.2. Keep the extracted **bin**, **assets** and **docs** folders together.
+4. Run `NEXUS\bin\NEXUS.exe` as your ordinary Windows user. Do not run as administrator.
+5. Find the Fold icon (the turquoise NEXUS mark) in the notification area near the Windows clock. The icon may be in the hidden-icons menu. Open **Control Centre** from the tray and confirm version **0.20.2** in **About**.
 
-Press **Win + R**, enter `%LOCALAPPDATA%\NEXUS` and press Enter. You can also use **General → Open settings folder**. This second method shows the folder actually in use. The usual path is `C:\Users\<your Windows name>\AppData\Local\NEXUS`. If Windows supplies no usable LOCALAPPDATA value at launch, the app uses a nested `NEXUS` folder under the release root, beside bin and assets. A permissions error alone does not trigger that fallback.
+There is no installer. Closing Control Centre using its X does not close NEXUS. Use **Exit NEXUS** from the tray to stop it. Launching NEXUS again while it is already running opens its controls.
 
-Every path in this table starts in that data folder. Some files appear only after the feature has been used.
+### Updating from an older version
 
-| File or folder | What it contains |
+For v0.20.2, use the full portable ZIP, including when upgrading from v0.18.1. Do not overwrite just the EXE or use an update ZIP from a different version.
+
+1. Save your Memoir notes (Ctrl+S), record any important layout and audio preferences, and open **General → Open settings folder**.
+2. Exit NEXUS from the tray; back up the entire settings folder (normally `%LOCALAPPDATA%\NEXUS`). Keep your previous program folder.
+3. Extract the new ZIP into a separate folder; start the new EXE, check About and confirm your notes, shortcuts, wallpapers, layouts, application rules and audio devices.
+4. If **Start with Windows** was enabled and you moved the EXE, switch it off and on again from the new installation to update the startup path.
+
+Different copies normally share the same data folder. Never run multiple versions for comparison at the same time. Keep the matching old backup for rollback. See [backup and restore](#17-back-up-restore-and-remove).
+
+## 2. Find your way around
+
+| Tool | What it does | Where it appears |
+|---|---|---|
+| Horizon | Clock, weather, multiple locations | Desktop |
+| Meridian | Compare times between cities | Horizon globe |
+| Almanac | Date-only calendar | Desktop |
+| Launchpad | Open apps, shortcuts and links | Desktop dock |
+| Vitals | CPU, GPU, RAM, drives, network and gaming overlay | Desktop / game overlay |
+| Resonance | Audio devices, volume, app mixer, media | Desktop, pull tab or full controls |
+| Memoir | Local rich-text notes | Pull tab |
+| Vesper | Confirmed shutdown, sleep and restart | Desktop-only pull tab |
+
+**Control Centre** is where you customise the app. Start with **Widgets** to enable only the tools you need, **Desktop** for positions and locks, appearance/theme settings for colours and typography, **System → Application rules** for foreground-app behaviour, and **Diagnostics** for troubleshooting.
+
+A pull tab is a small handle on a screen edge. Hover or click to reveal its panel, depending on the widget and interaction settings. A desktop widget sits on the desktop; it is not meant to cover ordinary windows. Resonance and Memoir pull tabs are different: they can appear above ordinary applications. Vesper stays on the desktop.
+
+**A suggested first setup:** enable Horizon, Almanac and Vitals; use the Intelligent stack at the top-right; position and lock Launchpad near a screen edge; enable Memoir and Resonance if you need them. Leave Vesper off until you have read its confirmation and cancellation behaviour.
+
+## 3. Arrange your desktop
+
+### Move and lock widgets
+
+Open **Desktop → Widget position locks**. Unlock the item you want to move, drag it, then lock it again to avoid accidental movement. A lock prevents manual dragging; linked layouts can still move automatically as their contents change. Resonance's desktop widget and pull tab have separate locks.
+
+### Intelligent stack or free layout
+
+**Desktop → Intelligent stack** links selected widgets around Horizon at a corner or a manually positioned anchor. Choose alignment, spacing and margins. Drag any unlocked member to move the linked group. To position one widget independently, unlink it first. Switch to free positioning for completely individual layouts.
+
+If a corner stack runs short of height, NEXUS reduces the vertical margin, then gaps, then visible Resonance mixer rows. Open the full mixer beside App volume for all sessions. Preferred spacing returns when room becomes available. If the Desktop page warns that the stack still does not fit, reduce a widget's scale or unlink it.
+
+### Snap and align
+
+| Mode | Behaviour |
 |---|---|
-| `settings.ini` | Main preferences, layout, widget positions and locks, scales, stack, theme colours, fonts and file references, wallpaper preferences, rotation, schedules, shortcuts, city names, coordinates, time zones, weather preferences, network options, gaming and Memoir controls. |
-| `settings.ini` under Shortcut sections | Launchpad labels, paths or URLs, arguments and icon choices. Removing an item can leave older keys in the file. Keep credentials out of arguments. |
-| `settings.ini` under Gaming, General and Keyboard | Saved game paths or identifiers and labels, detection options, overlay choices and key combinations. A manually selected game window lasts only for the session. |
-| `profile-1.ini` through `profile-6.ini` | Named visual presets. These can include local font and wallpaper references and additional location details. Profiles exclude note bodies and usage history. |
-| `resonance.ini` | Audio presentation, window and tab positions, audio shortcut enablement, exclusions, endpoint IDs, aliases, device flags and other Resonance preferences. |
-| `Memoir\index.ini` | Active note number, tab order, IDs and titles. Keep this with the note files. |
-| `Memoir\note_001.txt`, `note_002.txt`, etc. | Individual UTF-8 plain-text notes. File numbers identify notes even after a rename. These files have no app-level encryption. |
-| `Memoir\note_001.fmt`, etc. | Optional formatting for the matching text file. Back up both files with the index. The toolbar preference is in settings.ini under General, memoCollapsed. |
-| `Memoir\*.tmp.*` | Short-lived copies during a save. An interrupted save may leave readable data here. |
-| `network-usage.ini` | Daily total, date, monthly billing cycle, reset day and separate received and sent totals. This is a counter snapshot. It contains no browsing history. |
-| `wallpaper-library.ini` | Theme collection membership, imported names, next IDs and removed entries. |
-| `wallpapers\<theme ID>\<number>-<original name>` | Copies of images added to a theme. Removing an imported entry attempts to delete its managed copy. The original remains in its source folder. |
-| `adaptive-cache.ini` | Wallpaper fingerprints and calculated accent colours. The cache can be rebuilt. |
-| `launch-errors.log` | Failed shortcut launches, with local minute, shortcut number and shell error code. Logging stops when the file reaches about 1 MiB. |
+| Off | No magnetic alignment |
+| Edges | Align edges and preferred gaps |
+| Edges + centres | Also align horizontal and vertical centres |
+| Grid | Align to the configured grid before widget targets |
 
-### Outside the data folder
+Use **Show alignment guides**, **Snap to other widgets**, **Snap distance** and **Widget spacing** to tailor dragging. Hold **Alt** while dragging to bypass magnetic snapping. Work-area and tab-collision constraints still apply.
 
-- **General → Open release folder** opens the installation. Bundled images live in `assets\wallpapers` and previews in `assets\thumbnails`. The executable and public documentation live under `bin` and `docs`. Public distribution packages do not include the development source tree.
-- Exported profiles stay at the location you select. Fonts, directly referenced images, programs and Windows shortcuts may point elsewhere. Keep those originals when moving PCs.
-- **Start with Windows** creates the current user's `NEXUSDesktop` value under `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`. Turning the option off removes that value.
-- Windows retains its own desktop background and sound device settings. Copied times or note text may remain in the Windows clipboard or clipboard history.
-- Live weather readings, search results, media details, artwork, hardware readings, latency samples and the running-game list are held in memory. NEXUS has no separate on-disk history for them. Windows and other apps can maintain their own caches.
+### Pull tabs
 
-## Back up, restore or remove
+Unlock the tab under Desktop, then drag along a screen edge or towards another edge. Tabs seek clearance from one another. The panel opens towards the available space. Drop to save the position and lock it when finished. Resonance retains monitor-aware placement; Memoir and Vesper use the primary display.
 
-1. In Memoir press **Ctrl+S** and check for **Saved locally**. Resolve any save error before exiting. Exit NEXUS from the tray.
-2. Copy the entire data folder to a private backup, including the Memoir directory and wallpaper copies. Back up external references separately. A visual profile alone is insufficient.
-3. To restore or migrate, close NEXUS, move the destination data folder aside and restore the complete backup in its place. Start NEXUS, check notes and city settings, then verify game paths, audio devices, fonts, wallpaper paths and startup. For rollback use the previous executable and its matching backup.
-4. For a clean reset, disable startup and exit, then rename the data folder before launching again. To remove the app, leave it closed and delete the release and data folders after saving anything needed. Check exported profiles, backups, temporary copies, clipboard history and the Recycle Bin separately. Choose another Windows background before deleting the active wallpaper. Ordinary deletion cannot guarantee secure erasure.
+Resonance and Memoir normally remain above ordinary apps, including windowed or borderless video, unless excluded under Application rules. Exclusive fullscreen, protected video and other topmost windows can cover them. Vesper never intentionally overlays other apps. Mixed-DPI and multi-display placement have known limitations; per-widget monitor replication is not included in this version.
 
-If the note list fails to load, preserve the entire Memoir folder before attempting repairs. Read copies of the numbered text files in a UTF-8 editor. Restore the index with its matching files. Never edit live note files while Memoir is open.
+## 4. Make NEXUS yours
 
-## Personalise the desktop
+### Themes, colours and fonts
 
-Open Control Centre and choose a widget to enable it. Unlock a widget before dragging it. Locking prevents manual moves. **Desktop → Intelligent stack** keeps linked panels aligned with Horizon and reflows when their size changes. Free positioning restores individual control. Use snapping and guides for manual layouts.
+Choose one of 15 themes: AXIOM, EDEN, NOCTURNE, ECLIPSE, MONOLITH, RETROWAVE, AETHER, KOAN, ASTRAL, VANGUARD, ERUDITE, DREAD, ANIMA, ODYSSEY and PIXEL. AXIOM was formerly named NEXUS; the original stored key `nexus` is retained.
 
-- Choose one of 15 themes. Under Horizon choose **Theme panel** or **Compact**. Adjust **Stack background opacity** for linked widgets. **Preserve theme artwork** keeps motifs visible at zero fill. **Wallpaper-aware contrast** improves legibility over rotating pictures. Try a higher opacity on very busy pictures.
-- Select an accent, adaptive colour or custom HEX values. Choose separate display and interface fonts. Revert to a Windows font if a private font is missing or clips at your chosen scale.
-- Each theme includes five bundled wallpapers. Browse to add images, select the active wallpaper, shuffle the collection or rotate every 30 minutes, hour or 24 hours. **Restore bundled defaults** restores removed bundled choices. Rotation pauses during active gaming. For scheduled themes choose two different themes and changeover times.
-- Save the current visual setup to one of six profile slots, load a slot or import and export a local INI. Review a profile before sharing it.
+- Choose a palette swatch or custom HEX accent, **Adaptive accent** to sample wallpaper colours, or **Windows accent** to follow the Windows system colour.
+- Windows accent follows the system across themes and monitors. To make it wallpaper-driven, set Windows **Settings → Personalisation → Colours → Accent colour → Automatic**. A colour can remain unchanged if Windows does not change it. Choosing a palette swatch exits sync mode.
+- Adaptive accent samples an image directly and offers monitor selection. A theme accent is used if an automatic colour is unavailable.
+- Choose display and interface fonts separately, including a local font. Restore a Windows font if a custom font is missing or clips.
+- Adjust widget scale, background opacity and linked-stack opacity. Opacity affects the panel background, not the values and icons. **Preserve theme artwork** retains motifs at zero fill; **Wallpaper-aware contrast** helps on busy images.
 
-### Sync your accent with Windows
+### Wallpapers and schedules
 
-Open the **Accent palette** in Control Centre and select **Windows accent** below Adaptive accent. The swatch and HEX code show the system colour. Dark colours can appear lighter on widget labels and controls to keep them legible. The desktop connectivity icon uses this same adjusted accent.
+Each theme includes five QHD wallpapers (75 in total). In wallpaper settings, select a picture, browse to import more, remove entries, shuffle or enable rotation every 30 minutes, hour or 24 hours. **Restore bundled defaults** restores removed built-in choices. Imported copies are managed locally; deleting a managed entry does not delete the original. Rotation pauses during active gaming.
 
-For wallpaper-driven changes choose **Settings → Personalisation → Colours → Accent colour → Automatic** in Windows. With Manual selected, NEXUS follows the chosen colour until you change it in Windows. A wallpaper change can leave the colour unchanged. Windows controls that choice.
+Choose two different themes and changeover times for a scheduled day/night setup. Save a visual setup in one of six named profile slots; load, import or export a profile as a local INI. Profiles are visual presets, not full backups of your notes or usage history.
 
-Windows accent follows one system-wide colour across all monitors and themes. Adaptive accent continues to sample a wallpaper directly and offers the existing monitor selector on multi-monitor setups. These two modes stay active across theme changes. Selecting a palette swatch exits the sync mode. A saved visual profile records the mode, so a restored profile follows the current PC. If the system colour is unavailable the app uses the theme accent. Re-select Windows accent to retry.
+## 5. Horizon — Time and weather
 
-## Widgets and everyday controls
+Horizon is your clock and weather dashboard. Choose **Theme panel** for themed artwork or **Compact** for a smaller display.
 
-**Horizon and Meridian.** Choose 12 or 24 hours and optional seconds. Windows location permission supports primary location detection. Add up to three other locations by city search or enter coordinates and time zone in advanced settings. A display name only changes the label. Enable live weather, choose Celsius or Fahrenheit and set a 15–120 minute refresh interval. Use Refresh now and weather diagnostics for stale data. Enable Meridian and click the globe to compare a date and time across locations. If a daylight-saving transition skips that time, choose another. Copy times sends the comparison to the clipboard.
+- Select 12- or 24-hour time and optional seconds.
+- Use Windows location permission for the primary location, or review the available manual/fallback settings. Add up to **three additional locations** (four slots including the primary) via city search or advanced coordinates and time zone. Display labels can be edited without changing the underlying location.
+- Enable live weather, select Celsius or Fahrenheit and choose a refresh interval from 15 to 120 minutes. Disable weather or individual locations to limit external requests.
+- Use **Refresh now** if needed. An unchanged temperature can be a fresh reading. **Weather → Show diagnostics** shows successful request times, dispatch and worker starts, refresh pending, awaiting location, retry scheduled and outdated data. A scheduled time is when NEXUS handled a refresh, not necessarily a successful result.
 
-**Almanac.** Browse months, return to Today, choose the week start and highlight weekends. This is a date calendar without event accounts.
+When Windows denies location access, primary weather is suspended. A normal location recheck can overlap a weather refresh using previously usable coordinates. Cloud services, network conditions and Windows permissions can delay updates.
 
-**Launchpad.** Add up to 16 shortcuts. Verify each target and optional arguments, choose its icon, then save. Reorder entries, choose horizontal or vertical orientation, label visibility, one of two icon packs and Floating Glass, Pure Floating or Minimal Rail. Lock Launchpad for launch mode. Check launch diagnostics if a target fails.
+## 6. Meridian — Time reference
 
-**Resonance.** Choose a desktop widget, pull tab or full controls. Use Open with NEXUS to control the full window at startup. Select input and output devices, adjust volume or mute, and use the app mixer for individual sessions. An app with an explicit output may keep using that device. Media controls depend on what each player exposes. Double-click the media area to return to a supported source. Configure tab delay, idle appearance and fullscreen exclusions separately.
+Enable Meridian in Horizon's settings. Click the globe icon on Horizon to open the companion flyout.
 
-### Memoir
+1. Choose a date and enter the time in the separate hour and minute fields.
+2. Review the corresponding date and time for the configured locations. Daylight-saving transitions can make a chosen local time unavailable; select another time if prompted.
+3. Use **Copy times** to copy the comparison, or click outside to close the flyout.
 
-Hover for 400 ms over a header button, note tab, Aa, +, formatting control or Undo delete to see its action. Available keyboard shortcuts appear alongside the formatting actions. Pin and Aa describe what the next click does.
+The flyout opens towards available space without rearranging your stack. It is a time conversion tool, not a meeting scheduler. Control its appearance using Meridian settings where available.
 
-Open Memoir from its pull tab or shortcut. Your existing UTF-8 notes open directly. You can still read them outside NEXUS. Formatting appears inside Memoir. Avoid external edits while the app is running. A different text file can cause its formatting to be ignored.
+## 7. Almanac — Calendar
 
-- **Rename** by double-clicking a tab or pressing F2. Edit the name on the tab while the note stays visible. Enter accepts and Esc cancels.
-- **Switch** by clicking a tab, using Ctrl+Tab or choosing a title under … . Use + or Ctrl+N for a new note. Titles allow 36 UTF-16 units and notes allow 32,767 including Windows line endings.
-- **Duplicate** from a tab’s right-click menu for a separate editable copy. There are 12 slots. The final remaining note cannot be deleted.
-- **Delete** by right-clicking the tab and confirming its name. **Undo delete** in the footer or menu restores the last deletion while a slot is free. Undo is lost on another deletion, disabling Memoir or exiting NEXUS. It is not a backup.
-- **Aa** shows or hides the formatting row. It starts expanded and remembers your choice. Select text or set a style before typing. Use Ctrl+B, Ctrl+I and Ctrl+U for bold, italics and underline. Ctrl+Shift+8 toggles bullets and Ctrl+Shift+7 toggles numbering. Enter on an empty item ends a list. Ctrl+Space clears character and list formatting. Use Ctrl+Z and Ctrl+Y for editor undo and redo. Pasting imports plain text.
-- Changes save after a short pause or with Ctrl+S. If saving fails, keep the editor open, copy the text somewhere safe and check space and permissions before retrying. For rollback, exit NEXUS first. The older build reads the text and ignores formatting. Editing there may invalidate styles.
+Enable Almanac for a compact date calendar. Browse previous or next months, return to **Today**, choose the first day of the week and optionally highlight weekends. It does not connect to a calendar account or display appointments.
 
-### Shortcuts
+## 8. Launchpad — Shortcuts
 
-**Keyboard shortcuts.** Configure Open Resonance, Toggle Memoir, Open Control Centre, Show / hide widgets, Toggle position lock and next or previous wallpaper. Enable the desired action and record a combination. Try another combination if Windows reports a conflict.
+Launchpad is a desktop dock for frequently used applications, files and web links.
 
-## Vitals and networking
+### Set up the dock
+Under Launchpad's Appearance choose **Floating Glass**, **Pure Floating** or **Minimal Rail**, orientation, scale, icon size, spacing and applicable glass opacity. The rail follows the nearest appropriate edge. Enable subtle hover/magnification under Motion if desired. The preview never launches shortcuts.
 
-Enable Vitals for CPU, GPU, RAM and available GPU temperature. Open Storage to rescan drives and review available NVMe endurance, health and temperature. Missing driver readings appear as unavailable. Choose Eco, Balanced or Performance polling to trade update frequency against activity.
+Unlock Launchpad to reposition it; **lock it again to enable launching**. Hover over an icon to see its label.
 
-Enable network telemetry and select your metrics. Automatic follows the Windows IPv4 route to the selected probe target where available. Ethernet and Wi-Fi constrain throughput to a matching physical adapter. All physical combines active physical adapters. Link speed is a nominal rate. Throughput measures recent traffic. The first interval after an adapter change may be blank. A VPN may change the chosen route.
+### Add a shortcut
 
-Choose a monthly reset day from 1 to 31. Shorter months use their last day if needed. Usage covers observed traffic while monitoring is active. Gaps, restart and adapter changes can affect totals. Reset monthly usage only if you want to discard the current count.
+1. In **Launchpad → Shortcuts**, choose Add or select an existing shortcut.
+2. Enter a name and choose a trusted target. Review any optional arguments (never include secrets).
+3. Select **Change icon**, then **Use icon** and **Save shortcut**. Up and Down reorder entries. Up to 16 shortcuts are supported. Launchpad settings are organised into Appearance, Shortcuts and Motion.
 
-### Reading the network indicator
-
-The symbol under NETWORK reflects internet connectivity for the PC. A Wi-Fi fan or Ethernet port uses your active theme accent. In the gaming overlay, a healthy connection uses green. NET means a different or unidentified interface. The desktop heading describes the monitored adapter. If you select an adapter manually, its counters and the route used for the symbol can differ. Automatic is the simplest choice for switching between cable and Wi-Fi.
-
-- **No internet access** in amber means Windows reports local connectivity only. You can still have strong Wi-Fi, a fast link and traffic between local devices. Ping and loss display a dash during this state. Daily and monthly totals still count measured adapter traffic.
-- **Network disconnected** in red means no physical link or usable route was seen and Windows did not report internet access.
-- **Connectivity unknown** means the app lacks a fresh result. If the Windows service is unavailable a successful probe can provide a fallback. A missed reply alone triggers a probe warning.
-- The existing **Connection status** switch is now **Probe status details**. It controls the optional destination and diagnostic line below the metrics. The main indicator appears whenever the network metrics panel is visible. Turn off network telemetry to hide it.
-- **VPN / tunnel status** checks for an active tunnel or recognised virtual interface, including Tailscale and WireGuard. Detection does not tell you which traffic uses a tunnel. A custom adapter name may go unrecognised.
-
-## Gaming and the compact overlay
-
-Open **System → Gaming**. Enable Vitals and **Show Vitals overlay**. The two hide-pull-tab controls operate independently. If a tab remains hidden outside a game, check its separate fullscreen and exclusion settings.
-
-- Automatic detection recognises common or discovered Steam, Epic, GOG and Xbox game folders. Launchers and protected titles can be misidentified. Use Installed or Running, review the candidate and choose Add. Up to 64 registrations are saved. Removing a registration leaves automatic matching available.
-- If Windows denies access to an executable, start the game and use **Capture foreground game · 5s**. Switch to it within five seconds, return and confirm Add. If identification fails, use **Manual mode · select in 5s** for that window until stopped, closed or NEXUS restarts. Leave Windows folder permissions intact.
-- Borderless and windowed games are the intended targets. Exclusive fullscreen and protected games may obscure the overlay. Alt+Tab away to resume desktop behaviour. Adjust scale from 60% to 120%.
-
-The first row shows CPU, GPU and GPU temperature. The second shows RAM and optional ping and connection details. Enable both network telemetry and **Show network in overlay**. **Connection indicator** follows the route to the probe target even when desktop traffic counters use another adapter. Wi-Fi percentage appears only on a wireless route with that option enabled.
-
-| What you see | Meaning and action |
+| Icon mode | Use it for |
 |---|---|
-| No internet access | Windows reports no internet despite a local link. Check another device on the router. |
-| Wi-Fi or Ethernet icon | Current route uses that physical link. Idle Wi-Fi does not trigger a warning on Ethernet. |
-| NET or ? | Other or unidentified route, or no fresh sample yet. Wait for the next update. |
-| Weak Wi-Fi signal | Available quality is below 35%. Enable signal percentage to request quality if it is otherwise unavailable. |
-| Packet loss | Some recent probe replies were missed. The optional row clears when loss drops to zero. |
-| Network disconnected | No active physical link or IPv4 route was observed. Check the cable or join Wi-Fi. |
-| No IPv4 route | A link is up but no route was found for the target. Check routing or VPN settings. |
-| Latency probe unanswered | A reply was missed. The target may filter probes. This alone does not establish an outage. |
-| Dash for ping | No current latency measurement. This probe measures the selected destination, not the game server. |
+| Automatic | Offline suggestions based on executable names, local links, common app identities, URLs/domains, shell paths or file types. Unknown apps can use embedded artwork or a generic icon. |
+| Library | 159 monochrome symbols. Browse categories, search within the selected category or use Recent (last six saved choices in this session). Click the category name to return to All. |
+| Custom | Import a reusable local PNG, ICO or simple filled SVG. Preview before assigning. |
 
-See [PRIVACY.md](PRIVACY.md) for data flows and limitations, and [SUPPORT.md](../SUPPORT.md) for reporting problems.
+Automatic matching runs locally and does not download favicons. Library/custom icon choices stay assigned when a target changes; existing shortcuts do not change unless you opt in. An icon does not verify the identity of a program.
 
+Custom icon limit: up to 2 MiB, PNG up to 2048 pixels per side, square PNG or 32-bit DIB frame in ICO, simple filled SVG with a viewBox up to 64 KiB. Complex SVG features may be rejected or simplified. Imported copies remain if you cancel an assignment; remove unused copies in Custom. Up to 64 imported/extracted icon copies are available.
+
+If a shortcut will not open, verify the target and arguments. **Diagnostics → Launchpad** opens the folder containing the local launch errors log.
+
+## 9. Vitals — System and network health
+
+Vitals gives a compact view of your PC, not a replacement for manufacturer diagnostics.
+
+### System and storage
+
+Enable CPU, GPU and RAM metrics, and GPU temperature where available. Open Storage to rescan drives and view available NVMe health, endurance and temperature. A missing value is unavailable, not zero. Driver and device support vary.
+
+Choose **Eco**, **Balanced** or **Performance** polling. Eco updates less frequently; Performance updates more often and can use more resources.
+
+### Relay — Network metrics
+
+Relay is integrated into Vitals, not a separate widget. Enable network telemetry and choose the displayed metrics.
+
+| Metric | What it means |
+|---|---|
+| Download / upload | Recent measured traffic rate |
+| Link speed | Nominal adapter speed, not your internet plan or actual throughput |
+| Ping | Round-trip time to the configured probe destination, not your game server |
+| Jitter / packet loss | Variation and missed replies to the selected probe |
+| Daily usage | Observed traffic for the current day |
+| Monthly usage | Observed received and sent traffic for the configured billing cycle |
+
+Automatic follows the Windows IPv4 route to the probe where available. Ethernet or Wi-Fi chooses matching physical traffic counters; All physical combines them. A manual counter choice may differ from the route used by the probe. The first sample after an adapter change can be blank.
+
+Choose a monthly reset day between 1 and 31. Short months use their last day if needed. Totals are observed while monitoring is active; restart, gaps and adapter changes can affect them. Reset monthly usage only if you want to discard the current count.
+
+### Understand connectivity
+
+A Wi-Fi or Ethernet icon identifies the monitored route where known; NET means another or unidentified interface. Desktop indicators follow the theme accent; a healthy overlay indicator uses green.
+
+| Status | Meaning |
+|---|---|
+| No internet access | Windows reports a local link but no internet; local traffic can continue. Ping and loss become unavailable. |
+| Network disconnected | No usable link or route was observed and Windows did not report internet access. |
+| Connectivity unknown | No fresh usable result; wait for a new sample. |
+| Weak Wi-Fi | Reported quality is below 35%, when available. |
+| No IPv4 route | No route to the selected IPv4 target; IPv6 access can still exist. |
+| Probe unanswered / packet loss | The target may ignore replies; these do not alone establish an outage. |
+
+**Probe status details** controls the optional target/diagnostic line. The main indicator appears when network telemetry is visible. Disable network telemetry to stop its worker.
+
+### VPN and tunnel status
+
+Rest the pointer over the VPN value for a theme-aware information card. It shows recognised tunnel and monitored route information, not a VPN security guarantee.
+
+- **Not detected:** no recognised tunnel.
+- **Tunnel active:** recognised tunnel exists alongside a physical route to the probe.
+- **VPN routed:** probe route uses a recognised tunnel.
+- **Unknown:** missing, stale or unclassified route evidence.
+
+The card closes on pointer departure or after about four seconds. A VPN can route different apps, destinations and IPv6 differently. Never use this indicator as proof that a particular connection is encrypted or anonymous.
+
+## 10. Resonance — Audio
+
+Use the full panel, desktop widget or pull tab. **Open with NEXUS** controls whether the full panel opens at startup. The Interaction page controls tab delay and idle appearance.
+
+- Select Windows output and input devices. Adjust master volume or mute; use the mixer for per-app volume and mute. An application explicitly routed to another device may keep using that device.
+- If many devices are present, additional chips wrap. Use the full mixer beside App volume for all sessions when the stack limits visible rows.
+- View artwork and track information, play/pause and use available media buttons. Double-click the media area to return to a supported source. Browser/player metadata and control support vary.
+- Under Appearance, choose volume gradients for the master card, pull-tab panel and desktop widget output row. The widget tint width follows volume, including during drag; intensity is independent of panel opacity. At zero volume the width is zero.
+
+NEXUS uses device/session metadata and meter levels, not microphone recording. Volume, mute and routing changes are Windows or application settings and may remain changed after exit. Keep listening levels safe.
+
+## 11. Memoir — Notes
+
+Open the Memoir pull tab or its configured shortcut. Notes are saved locally and remain readable as UTF-8 text outside NEXUS. Formatting is stored separately. Do not use Memoir as a password vault.
+
+| Action | How |
+|---|---|
+| New note | + or Ctrl+N |
+| Switch | Click a tab, Ctrl+Tab, or choose a title from … |
+| Rename | Double-click tab or F2; type name, Enter to accept, Esc to cancel |
+| Duplicate | Right-click a tab → Duplicate |
+| Delete | Right-click a tab → Delete, confirm the name |
+| Undo delete | Footer/menu; restore last deleted note if a slot is available |
+| Formatting toolbar | Aa toggles it |
+| Save | Automatic after a short pause, or Ctrl+S |
+
+Up to 12 notes; titles up to 36 UTF-16 units and bodies up to 32,767 units including line endings. The last note cannot be deleted. Undo delete is lost on another deletion, disabling Memoir or quitting; it is not a backup.
+
+Select text or set a style before typing. Ctrl+B, Ctrl+I, Ctrl+U toggle bold, italic, underline. Ctrl+Shift+8 toggles bullets; Ctrl+Shift+7 toggles numbering. Enter on an empty list item ends the list. Ctrl+Space clears formatting; Ctrl+Z/Ctrl+Y undo/redo edits. Paste imports plain text. Hover for about 400 ms to see toolbar tips and shortcut hints.
+
+Wait for **Saved locally**. If saving fails, keep Memoir open, copy the text privately, check space and permissions, then retry. Avoid editing note files externally while the app runs. Older versions can read plain text but may ignore or invalidate formatting.
+
+## 12. Vesper — Power controls
+
+Vesper is an optional desktop-only pull tab for **Shut down**, **Sleep**, and **Restart**. It does not execute a system action on the first click.
+
+1. Enable Vesper under **Widgets → Vesper**, then expose the desktop and open the tab. Adjust scale, idle opacity (default 30%) and animation. Cancel any selected action before moving the tab.
+2. Choose a power action. The panel highlights the choice. **Nothing is scheduled yet.**
+3. Save your work and read the displayed action. Vesper may display Update & shut down or Update & restart if Windows reports a required reboot. If the update state cannot be read, use Windows Start → Power for shutdown/restart.
+4. Press the separate **Confirm** button to start a **30-second countdown**. The tab and panel show time remaining.
+5. To stop it, use **Cancel**, close the panel, or press Esc while it has focus, before Windows takes over.
+
+The pending request clears on detected panel obstruction, session lock/suspend, disabling Vesper, quitting NEXUS or applicable exclusion. A changed Windows Update state cancels the request; review and confirm again. Coverage checks may miss brief overlaps, so cancel explicitly if you change your mind. Sleep uses the Windows sleep mode available on your system. Windows may refuse requests due to policy, hardware or unsaved work. Vesper does not force-close apps and cannot cancel an independent Windows Update restart.
+
+For a first safety check, choose an action and cancel **before confirmation**. No real shutdown is required to try the UI.
+
+## 13. Gaming and application rules
+
+Open **System → Application rules**. Choose defaults for new registrations and manual selection, then configure each registered application:
+
+- **Hide Resonance:** hides the pull tab/flyout for that foreground app.
+- **Hide Memoir:** hides its pull tab.
+- **Vitals overlay:** shows a compact in-game overlay.
+
+Highlighted actions are enabled. Explicit registrations override automatic detection; if multiple identities match, actions combine. Turn off all three for an explicit exception. Separate desktop widgets remain enabled. Vesper stays on the desktop.
+
+Automatic discovery recognises common Steam, Epic, GOG and Xbox game locations; its default applies to Vitals only. It can misidentify applications and launchers. Use **Installed** or **Running**, review the candidate, then Add. Up to 72 registrations are supported. Existing Gaming registrations and Resonance exclusions are imported on first load; matching paths merge. Review and restart once after upgrading.
+
+If protected app paths cannot be inspected, use **Capture foreground app · 5s**, switch to the app within five seconds, return and confirm Add. If identification fails, **Manual mode · select in 5s** applies to that window until stopped, closed or NEXUS restarts. Do not alter protected Windows folder permissions.
+
+### Gaming overlay
+Enable Vitals overlay and, optionally, network telemetry and **Show network in overlay**. The two rows show CPU, GPU, GPU temperature, RAM and selected network readings. The connection indicator follows the probe route; Wi-Fi percentage appears only when enabled and available on a wireless route. Scale is adjustable from 60% to 120%. Alt+Tab away to resume desktop behaviour.
+
+Borderless and windowed games are intended targets; exclusive fullscreen or protected games may obscure the overlay. NEXUS does not inject into games or bypass anti-cheat. If you experience instability, exit NEXUS before resuming the game and report it privately with minimal details. A system crash cannot be attributed to NEXUS without investigation.
+
+## 14. Keyboard shortcuts and diagnostics
+
+Configure global keyboard combinations for opening Resonance/Control Centre, toggling Memoir, showing/hiding widgets, toggling position lock and changing wallpaper. Enable each action and record the combination. If Windows reports a conflict, choose another. Memoir editor shortcuts work only in the editor.
+
+### Measure resource usage
+Use Diagnostics when a widget stutters or consumes unexpected CPU/GPU. Ordinary users can leave capture off.
+
+1. Open **Diagnostics → Enable capture → Start 30-second capture**.
+2. During the three-second countdown, position the pointer or close Control Centre via X to test desktop interaction. Keep NEXUS running.
+3. Perform one repeatable activity for 30 seconds (idle, Resonance hover, Horizon/Meridian, Vitals or Control Centre).
+4. Return after about 34 seconds and record the report before starting another capture. Cancel, Reset, disabling capture or exiting clears results.
+
+Move/Hover count activity; Full/Part count paints; Avg/Max are render times in microseconds; Buf tracks buffer allocations. Process CPU is an average across logical processors. Area estimates composed pixels; paint reasons may overlap, and hover fallbacks explain full paints. These are diagnostic readings, not proof of improved performance. Compare equally timed runs and Task Manager peaks separately. Layout readings are live. No automatic export or upload occurs.
+
+## 15. Privacy and safety
+
+NEXUS runs with ordinary user permissions. It has no dedicated analytics, crash-upload client, note synchronisation or incoming network listener identified in the reviewed code. See the [security and privacy guide](https://github.com/ag-sudo/NEXUS-Releases/blob/main/docs/PRIVACY.md) for details.
+
+- Live weather sends coordinates and forecast requests to Open-Meteo; city search sends your search term to its geocoding service. Windows controls its own location provider. Disable live weather and review Windows location permissions if you prefer.
+- Optional network probes send fixed ICMP requests to the chosen destination. Traffic counters do not inspect packet contents. Disable network telemetry to stop its worker.
+- Notes, preferences and diagnostic data are local. Memoir is unencrypted; do not keep secrets in it. Profiles, backups and screenshots can expose device names, paths, coordinates and notes.
+- Launchpad, attribution links and media double-click open targets through Windows or other programs, subject to their own privacy/security policies.
+- Local artwork, fonts and shortcuts should come from trusted sources. Do not disable OS protections or grant elevation.
+
+## 16. Where your data lives
+
+Use **General → Open settings folder** to find the actual location. Normally it is `%LOCALAPPDATA%\NEXUS` (Win+R accepts this path). If Windows supplies no usable LOCALAPPDATA value, NEXUS falls back to a nested NEXUS directory beside bin and assets; a permissions error alone does not trigger fallback.
+
+All paths below are relative to that data folder. Some appear only after use.
+
+| File or folder | Contents |
+|---|---|
+| `settings.ini` | Widgets, positions, locks, theme/font/scale, wallpaper and location choices, shortcuts and arguments, application rules, key combinations, network and power preferences |
+| `resonance.ini` | Audio device IDs, aliases, presentation and position preferences |
+| `profile-1.ini` to `profile-6.ini` | Visual presets; may contain local paths and location details |
+| `Icons\mask-0.bin` to `mask-63.bin` | Managed monochrome icon copies |
+| `Memoir\index.ini` | Note IDs, order, titles and active note |
+| `Memoir\note_001.txt`, etc. | Readable UTF-8 note contents |
+| `Memoir\note_001.fmt`, etc. | Optional matching formatting |
+| `Memoir\*.tmp.*` | Temporary save copies that may remain after interruption |
+| `network-usage.ini` | Daily and monthly traffic totals, dates and reset day |
+| `wallpaper-library.ini` | Imported/bundled collection membership and identifiers |
+| `wallpapers\<theme ID>\<number>-<original name>` | Managed copies of imported images |
+| `adaptive-cache.ini` | Rebuildable wallpaper/accent cache |
+| `launch-errors.log` | Failed launch time, shortcut number and shell error code (bounded to about 1 MiB) |
+
+Outside this folder:
+- **General → Open release folder** opens the program folder. Built-in wallpapers and previews live in assets; executable in bin; guides in docs.
+- Exported profiles, directly referenced programs, shortcuts, custom fonts and original images remain where you selected them; back these up separately.
+- **Start with Windows** uses the current user's `NEXUSDesktop` value under `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`. Disable it via the app before removing or moving it.
+- Windows remembers audio settings, wallpaper and possibly clipboard history. Live weather, temporary search results, media metadata, artwork, telemetry, latency, running-game list and interaction captures stay in NEXUS memory; Windows and other apps may have caches.
+
+## 17. Back up, restore and remove
+
+**Backup:** Ctrl+S in Memoir, check Saved locally, exit from the tray, copy the entire closed data folder privately (with index, text, formatting, icon and wallpaper copies). Back up external references separately. A visual profile alone is insufficient.
+
+**Restore or migrate:** Exit NEXUS, preserve the destination/current data folder, restore the matching complete backup, restart and check notes, settings, cities, devices, game paths, startup registration, fonts and image paths.
+
+**Rollback:** Exit the new app, make a separate backup of current data to preserve new notes, reopen the older program folder; if needed restore the backup taken with that version while both versions are closed. Older versions may ignore new settings. No automatic backward conversion is guaranteed.
+
+**Clean reset:** Disable startup and exit, rename the data folder instead of immediately deleting it, then relaunch. **Uninstall:** disable startup, exit, delete the program folder; remove the data folder only after preserving any needed notes or settings. Choose another Windows background first if using a managed wallpaper. Review exports, temporary copies and backups separately. Ordinary deletion is not secure erasure.
+
+If the note list fails, preserve the entire Memoir folder. Read copies of numbered text files in a UTF-8 editor. Restore the index and matching files together. Never edit live note files while Memoir is open.
+
+## 18. Troubleshooting
+
+| Problem | First things to check |
+|---|---|
+| NEXUS won't open | Complete ZIP extracted? bin and assets side by side? Review system security warnings; don't disable protection. |
+| Missing widget | Enable it in Control Centre, review Desktop layout, locks, scales and application rules. |
+| Stack jumps or does not fit | Check available space, margin/gap, scale, linked status and Resonance mixer size. Unlink or reduce scale if necessary. |
+| Dock doesn't launch | Lock Launchpad, check target/arguments, view launch errors. |
+| Weather stale or wrong city | Review enabled locations, coordinates, Windows permissions, internet and weather diagnostics; try Refresh now. |
+| Device switching fails | Check whether the app has an explicit output, Windows default routing, and reconnect device if appropriate. |
+| Media control/artwork stale | Try the target player directly; media-session support varies. |
+| Note missing or won't save | Preserve data, copy text privately, check space/permissions, restore matching backup. |
+| Network metrics confusing | Distinguish local link, counter adapter, probe route and Windows internet status. Don't treat a probe as VPN proof. |
+| Overlay/pull tab missing | Check rules, foreground detection, widget enabled, borderless/windowed mode. Protected/exclusive fullscreen can cover it. |
+| Vesper cancels or refuses | Expose desktop/panel, check update status and Windows policy; save work and use Windows Start → Power if needed. |
+| Unexpected resource use | Compare idle/interaction captures, polling profile, motion and wallpaper rotation. Exit the app if instability occurs. |
+
+Report bugs or feature requests on the [public issue tracker](https://github.com/ag-sudo/NEXUS-Releases/issues/new/choose) with NEXUS version, Windows version, affected widget, expected vs actual behaviour and a minimal reproduction. Redact notes, coordinates, adapter/device names, private paths, credentials and crash dumps. Report suspected vulnerabilities privately per [security reporting](https://github.com/ag-sudo/NEXUS-Releases/security). Beta support is best-effort.
+
+NEXUS remains in beta until 2AM Tools explicitly authorises v1.0.

@@ -4,7 +4,7 @@
 
 **A lightweight, native Windows desktop widget suite by 2AM Tools.**
 
-Windows 11 x64 · Portable · v0.18.1 · Unsigned beta
+Windows 11 x64 · Portable · v0.20.2 · Unsigned beta
 
 [Downloads](https://github.com/ag-sudo/NEXUS-Releases/releases) · [User guide](docs/USER_GUIDE.md) · [Privacy](docs/PRIVACY.md) · [Release history](CHANGELOG.md) · [Support](SUPPORT.md)
 
@@ -17,12 +17,13 @@ Windows 11 x64 · Portable · v0.18.1 · Unsigned beta
 
 | Widget | What it does |
 | --- | --- |
-| Horizon | Clock and weather with multiple locations |
+| Horizon | Clock and weather for a primary location and up to three additional locations |
 | Meridian | Compare dates and times across time zones from Horizon |
 | Almanac | A compact date calendar |
-| Launchpad | Application and shortcut dock |
+| Launchpad | Shortcut dock with reorganised settings, local icon matching and custom artwork |
 | Memoir | Local scratchpad with rich-text formatting and note tabs |
 | Resonance | Audio devices, per-app volume and media controls |
+| Vesper | Desktop-only power controls with confirmation and a cancellable countdown |
 | Vitals | System health, storage, network metrics and a compact gaming overlay |
 
 ### Make it yours
@@ -30,7 +31,7 @@ Windows 11 x64 · Portable · v0.18.1 · Unsigned beta
 - 15 distinct themes and 75 bundled wallpapers, with configurable rotation and custom imports.
 - Wallpaper-aware accents, Windows accent synchronisation, theme-aware typography and opacity controls.
 - Intelligent stacking or free placement, with flexible widget visibility and visual profiles.
-- Gaming detection, individual widget exclusions and a lightweight overlay for supported windowed or borderless games.
+- Application rules, explicit gaming exclusions and a lightweight overlay for supported windowed or borderless games.
 
 ### Theme gallery
 
@@ -48,17 +49,17 @@ The images below are actual bundled wallpaper previews, not screenshots of the w
 
 ## Download and run
 
-1. Open [Releases](https://github.com/ag-sudo/NEXUS-Releases/releases) and select the published v0.18.1 beta when available.
+1. Open [Releases](https://github.com/ag-sudo/NEXUS-Releases/releases) and select the v0.20.2 beta.
 2. Download the full portable archive and the corresponding SHA-256 checksum file. Do not download GitHub's automatically generated source archives to install the app.
 3. Verify the download using the [checksum instructions](SUPPORT.md#verify-a-download).
 4. Extract the entire ZIP to a writable folder you control, keep `bin` and `assets` together, and launch `bin/NEXUS.exe` as a normal Windows user.
-5. Open Control Centre from the tray icon and confirm version 0.18.1 in About.
+5. Open Control Centre from the tray icon and confirm version 0.20.2 in About.
 
 Do not run with elevated privileges or disable security features to use NEXUS. If Windows or antivirus software blocks the app, review the reason before proceeding.
 
 ## Updates and local data
 
-Existing users: save notes, exit NEXUS, and back up `%LOCALAPPDATA%\NEXUS` before upgrading. See the [user guide](docs/USER_GUIDE.md#where-your-data-lives) for the complete storage locations and backup/restore instructions.
+Existing users: save notes, exit NEXUS, and back up `%LOCALAPPDATA%\NEXUS` before upgrading. See the [user guide](docs/USER_GUIDE.md#16-where-your-data-lives) for the complete storage locations and backup/restore instructions.
 
 Memoir notes are stored as readable local text without app-level encryption. Weather and location search contact Open-Meteo; optional network probes contact the configured destination. Read the [privacy guide](docs/PRIVACY.md) for data flows and controls.
 
@@ -66,4 +67,4 @@ Memoir notes are stored as readable local text without app-level encryption. Wea
 
 [Report a bug or request a feature](https://github.com/ag-sudo/NEXUS-Releases/issues/new/choose). Do not include personal notes, credentials, full paths, device identifiers or private settings. Report vulnerabilities privately using the [security policy](SECURITY.md).
 
-This is the official public distribution repository; it does not contain the NEXUS development source. No project-wide open-source licence is offered. Third-party notices remain applicable; see [icon credits](assets/ATTRIBUTION.txt). Artwork previews are from the bundled NEXUS theme collection.
+This is the official public distribution repository; it does not contain the NEXUS development source. No project-wide open-source licence is offered. Third-party notices remain applicable; see [icon credits](assets/ATTRIBUTION.txt) · [Material Design Icons licence](assets/MDI-LICENSE.txt). Artwork previews are from the bundled NEXUS theme collection.

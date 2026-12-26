@@ -23,3 +23,9 @@ Chrome and Firefox icons, extracted and normalized into C++ vector outlines.
 Icons licensed CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 Brand marks remain the property of their respective owners; no endorsement implied.
 No icon font binaries are included in this distribution.
+
+Additional monochrome silhouettes derived from Material Design Icons by
+Pictogrammers and contributors (https://pictogrammers.com/library/mdi/).
+Apache License 2.0, included in MDI-LICENSE.txt. Selected glyphs converted
+to normalised vector paths with cubic curves. Some app names use symbolic
+category artwork. All marks belong to their respective owners.
