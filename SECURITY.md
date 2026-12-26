@@ -1,6 +1,6 @@
 # Security reporting
 
-Current evaluation baseline: **v0.18.1 Beta**, unsigned. Earlier releases are historical; no guaranteed support or response deadline is offered.
+Current evaluation baseline: **v0.20.2 Beta**, unsigned. Earlier releases are historical; no guaranteed support or response deadline is offered.
 
 Report suspected vulnerabilities privately. Use GitHub's **Report a vulnerability** feature on the [Security tab](https://github.com/ag-sudo/NEXUS-Releases/security) if enabled. Otherwise, contact the repository owner through an established private channel. Do not disclose exploit details in public issues.
 

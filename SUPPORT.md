@@ -2,7 +2,7 @@
 
 ## Installation and updates
 
-See the [user guide](docs/USER_GUIDE.md) and [release notes](docs/RELEASE_NOTES.md). Windows 11 x64 is the intended platform. Use the full portable archive for first installation and upgrades. The incremental package, if offered, is only for v0.18.0. Keep the existing assets and back up data before updating.
+See the [user guide](docs/USER_GUIDE.md) and [release notes](docs/RELEASE_NOTES.md). Windows 11 x64 is the intended platform. Use the full portable archive for first installation and upgrades. There is no incremental package for v0.20.2. Extract into a separate folder and back up data before updating.
 
 The default data location is `%LOCALAPPDATA%\NEXUS`; General → Open settings folder shows the actual location. Back up the entire closed data folder, including Memoir, before changing versions. See the user guide for fallback locations, registry entries, exports, restore and removal.
 
@@ -11,10 +11,10 @@ The default data location is `%LOCALAPPDATA%\NEXUS`; General → Open settings f
 Open PowerShell in the directory containing the downloaded ZIP and use:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -Path .\NEXUS_v0.18.1_public_portable.zip
+Get-FileHash -Algorithm SHA256 -Path .\NEXUS_v0.20.2_public_portable.zip
 ```
 
-Compare the complete hash (case-insensitive) to the matching entry in the checksum file supplied with the **public** release. If it differs, do not extract or run the file. Redownload from the official repository. Use the matching incremental ZIP file name if checking an incremental package.
+Compare the complete hash (case-insensitive) to the matching entry in the checksum file supplied with the **public** release. If it differs, do not extract or run the file. Redownload from the official repository.
 
 The executable is unsigned. SHA-256 confirms integrity against a trusted reference, not publisher identity. Do not disable antivirus or other security controls.
 
