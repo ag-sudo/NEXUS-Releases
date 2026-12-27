@@ -1,29 +1,29 @@
-# NEXUS v0.20.2 Beta
+# NEXUS v0.21.1 Beta
 
-Windows 11 x64 · Portable · Unsigned · 2AM Tools
+Windows 11 x64 · Full portable ZIP · Unsigned · 2AM Tools
 
-This release brings the changes since the previous public beta (v0.18.1) together in a single full portable package.
+## Changes since v0.20.2
 
-## What's new
+- Place a widget on one display, show it across all displays or assign it to selected monitors. Open **Desktop → Layout management** to choose.
+- Create up to five stacks per display. Choose an anchor, direction and alignment, then adjust spacing and background opacity for each stack. A horizontal or vertical Launchpad can anchor a stack.
+- Drag guides reuse windows as you move widgets. Resonance now uses the same waveform icon across its views.
+- Choose which GPU Vitals monitors. Review the selected adapter and sensor availability in Local adapter status. Compatibility and Minimal modes reduce hardware polling.
+- Preview a diagnostic report locally and review its contents before copying it to the clipboard.
 
-- **Vesper:** Desktop-only shutdown, sleep and restart pull tab with a separate confirmation and a cancellable 30-second countdown. Pending actions are cleared by session transitions and exit.
-- **Launchpad:** Three settings tabs, local icon matching, 159 monochrome symbols and custom artwork imports.
-- **Desktop:** Shared pull-tab snapping and position locks, stack recovery, improved panel fades and more consistent positioning.
-- **Application rules:** Explicit game registrations, widget exclusions and improved handling of foreground applications.
-- **Resonance:** Refined gradients, panel width and hover repaint handling.
-- **Horizon:** More reliable refresh scheduling while Windows location detection is in progress.
-- **Vitals:** Route-aware VPN status with a theme-aware information card. This is an interface heuristic, not proof of VPN protection.
-- **Diagnostics:** Local interaction capture and paint diagnostics to help troubleshoot responsiveness.
-- **Documentation:** A rewritten beginner-friendly [user guide](USER_GUIDE.md), updated [privacy guide](PRIVACY.md) and third-party artwork notices.
+> **Multi-monitor support — Experimental**
+>
+> You can move widgets between monitors, show them on all displays or assign them to selected screens. Each display supports up to five independent stacks. These features passed automated simulations. Testing on physical multi-monitor setups is still pending.
+>
+> If you use multiple monitors, we welcome [feedback](https://github.com/ag-sudo/NEXUS-Releases/issues/new/choose) on mixed resolutions, different scaling settings, widget placement and what happens when you disconnect or reconnect a display.
 
-## Install or upgrade
+## Installation and upgrade
 
-Download the full portable ZIP and SHA-256 file from the official release page. No incremental ZIP is provided for v0.20.2. Save your notes, exit NEXUS, back up the entire settings folder (normally `%LOCALAPPDATA%\NEXUS`), and extract into a separate folder. Keep bin and assets side by side. Start bin/NEXUS.exe as a normal user and check About.
-
-Read the [user guide](USER_GUIDE.md) for installation, verification, troubleshooting and rollback.
+Download the full portable ZIP and matching SHA-256 file. Save your notes, exit from the tray and back up the entire data folder, usually `%LOCALAPPDATA%\NEXUS`. Keep the old program folder. Verify the ZIP, extract into a separate folder and run `NEXUS\bin\NEXUS.exe` as a normal user. Confirm 0.21.1 in About. Review display assignments after the first layout conversion. To roll back, exit and restore your previous backup before launching the older version.
 
 ## Known limitations
 
-NEXUS is an unsigned, AI-assisted beta. Windows security may warn about the executable. Do not disable security protections. Windows, hardware, drivers, audio providers and game compatibility vary. Exclusive fullscreen overlays and mixed-monitor/DPI layouts are not guaranteed; per-widget multi-monitor replication and assignment are not implemented. A VPN label does not verify routing or encryption. Memoir notes are not encrypted. Keep a local backup, and do not depend on the app for critical monitoring.
+Replicated widgets share settings and content. Each tool has one interactive panel. Stacks can overlap if space is limited. Changing a dock or display port may require reassignment. GPU readings depend on hardware and drivers.
 
-Please report problems without private notes, settings, crash dumps or identifiers. See [support](../SUPPORT.md) and [security reporting](../SECURITY.md).
+This unsigned, AI-assisted beta can lose notes or settings. Keep backups and leave Windows security enabled.
+
+[User guide](https://github.com/ag-sudo/NEXUS-Releases/blob/v0.21.1/docs/USER_GUIDE.md) · [Support](https://github.com/ag-sudo/NEXUS-Releases/blob/v0.21.1/SUPPORT.md) · [Privacy](https://github.com/ag-sudo/NEXUS-Releases/blob/v0.21.1/docs/PRIVACY.md)

@@ -2,7 +2,7 @@
 
 ## Installation and updates
 
-See the [user guide](docs/USER_GUIDE.md) and [release notes](docs/RELEASE_NOTES.md). Windows 11 x64 is the intended platform. Use the full portable archive for first installation and upgrades. There is no incremental package for v0.20.2. Extract into a separate folder and back up data before updating.
+See the [user guide](docs/USER_GUIDE.md) and [release notes](docs/RELEASE_NOTES.md). Windows 11 x64 is the intended platform. Use the full portable archive for first installation and upgrades. There is no incremental package for v0.21.1. Extract into a separate folder and back up data before updating.
 
 The default data location is `%LOCALAPPDATA%\NEXUS`; General → Open settings folder shows the actual location. Back up the entire closed data folder, including Memoir, before changing versions. See the user guide for fallback locations, registry entries, exports, restore and removal.
 
@@ -11,7 +11,7 @@ The default data location is `%LOCALAPPDATA%\NEXUS`; General → Open settings f
 Open PowerShell in the directory containing the downloaded ZIP and use:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -Path .\NEXUS_v0.20.2_public_portable.zip
+Get-FileHash -Algorithm SHA256 -Path .\NEXUS_v0.21.1_public_portable.zip
 ```
 
 Compare the complete hash (case-insensitive) to the matching entry in the checksum file supplied with the **public** release. If it differs, do not extract or run the file. Redownload from the official repository.
@@ -26,6 +26,12 @@ The executable is unsigned. SHA-256 confirms integrity against a trusted referen
 - **Network metrics appear inconsistent:** local link speed and signal strength do not prove internet connectivity. See the user guide for the distinction between interface traffic, Windows connectivity and probe latency.
 - **Overlay not visible in a game:** try supported borderless/windowed mode, review detection and exclusions, and leave protected game directories unchanged.
 - **High resource usage:** check polling profile, wallpaper rotation and motion settings. Record the circumstances and resource measurements without personal content.
+
+## Testing multiple monitors
+
+Multi-monitor support is experimental. Before changing your layout, back up your settings. In **Desktop → Layout management**, try one widget in Free, All displays and Assigned modes. Check its position after reconnecting a monitor and restarting NEXUS. An assigned widget waits if all its selected displays are disconnected.
+
+When reporting a problem, include each screen’s resolution and Windows scaling percentage, which screen is primary, the placement mode, and what moved or disappeared. Omit monitor serial numbers and crop private content from screenshots.
 
 ## Report a problem
 

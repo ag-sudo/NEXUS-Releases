@@ -1,6 +1,6 @@
 # NEXUS — User guide
 
-**Version 0.20.2 Beta · Windows 11 x64 · 2AM Tools**
+**Version 0.21.1 Beta · Windows 11 x64 · 2AM Tools**
 
 NEXUS is a lightweight collection of desktop tools: a clock, weather, calendar, shortcut dock, computer and network monitor, audio controls, notes, and power controls. Choose the widgets you want, arrange them on your Windows desktop, and personalise them with themes, wallpapers and your own layout.
 
@@ -31,21 +31,21 @@ NEXUS is a lightweight collection of desktop tools: a clock, weather, calendar, 
 
 ### First installation
 
-1. Download the **full portable ZIP** and SHA-256 checksum file from the [official NEXUS releases](https://github.com/ag-sudo/NEXUS-Releases/releases). Do not use GitHub's automatically generated Source code archives.
+1. Download the **full portable ZIP** and SHA-256 file from the [official releases](https://github.com/ag-sudo/NEXUS-Releases/releases). Choose the portable package under Assets, avoiding the automatic source archives.
 2. In the folder containing the download, open PowerShell and run:
    ```powershell
-   Get-FileHash -Algorithm SHA256 .\NEXUS_v0.20.2_public_portable.zip
+   Get-FileHash -Algorithm SHA256 .\NEXUS_v0.21.1_public_portable.zip
    ```
-   Compare the complete result to the published checksum. Stop on a mismatch. A checksum verifies integrity, not publisher identity.
-3. Extract the entire archive into a folder you control, for example Documents\NEXUS-0.20.2. Keep the extracted **bin**, **assets** and **docs** folders together.
+   Compare the complete result to the supplied portable checksum. Stop on a mismatch. A checksum verifies integrity, not publisher identity.
+3. Extract the entire archive into a folder you control, for example Documents\NEXUS-0.21.1. Keep the extracted **bin**, **assets** and **docs** folders together.
 4. Run `NEXUS\bin\NEXUS.exe` as your ordinary Windows user. Do not run as administrator.
-5. Find the Fold icon (the turquoise NEXUS mark) in the notification area near the Windows clock. The icon may be in the hidden-icons menu. Open **Control Centre** from the tray and confirm version **0.20.2** in **About**.
+5. Find the Fold icon (the turquoise NEXUS mark) in the notification area near the Windows clock. The icon may be in the hidden-icons menu. Open **Control Centre** from the tray and confirm version **0.21.1** in **About**.
 
 There is no installer. Closing Control Centre using its X does not close NEXUS. Use **Exit NEXUS** from the tray to stop it. Launching NEXUS again while it is already running opens its controls.
 
 ### Updating from an older version
 
-For v0.20.2, use the full portable ZIP, including when upgrading from v0.18.1. Do not overwrite just the EXE or use an update ZIP from a different version.
+For v0.21.1, use the full portable ZIP, including when upgrading from v0.20.2 or v0.21.0. Do not overwrite just the EXE or use an update ZIP from a different version.
 
 1. Save your Memoir notes (Ctrl+S), record any important layout and audio preferences, and open **General → Open settings folder**.
 2. Exit NEXUS from the tray; back up the entire settings folder (normally `%LOCALAPPDATA%\NEXUS`). Keep your previous program folder.
@@ -81,7 +81,30 @@ Open **Desktop → Widget position locks**. Unlock the item you want to move, dr
 
 ### Intelligent stack or free layout
 
-**Desktop → Intelligent stack** links selected widgets around Horizon at a corner or a manually positioned anchor. Choose alignment, spacing and margins. Drag any unlocked member to move the linked group. To position one widget independently, unlink it first. Switch to free positioning for completely individual layouts.
+> **Multi-monitor support — Experimental**
+>
+> You can move widgets between monitors, show them on all displays or assign them to selected screens. Each display supports up to five independent stacks. These features passed automated simulations. Testing on physical multi-monitor setups is still pending.
+>
+> If you use multiple monitors, we welcome [feedback](https://github.com/ag-sudo/NEXUS-Releases/issues/new/choose) on mixed resolutions, different scaling settings, widget placement and what happens when you disconnect or reconnect a display.
+
+**Desktop → Layout management → Displays and assignments** controls Horizon, Launchpad, Almanac, Vitals, Resonance and the three pull tabs. Choose **Next display** to cycle through connected monitors. Display numbers are local to NEXUS and can differ from Windows numbering.
+
+| Choice | Where the item appears |
+|---|---|
+| Free | One copy. Unlock it and drag between displays. When its usual monitor is missing, look on the primary display. |
+| All displays | A view on every connected display. Content, widget scale settings and services are shared. |
+| Assigned | Select **Here** on each desired display. Add the new destination before removing the last one. If all its assigned displays disconnect, the item waits for one to return. |
+
+Use **Desktop → Layout management → Manage stacks** to open the expanded layout editor. On first use the existing layout is converted. Connecting multiple displays also enables this layout. Up to five stack slots are available on each display. Themes and wallpapers remain global. Each desktop widget belongs to at most one stack on each display. The three pull tabs stay independent.
+
+1. Select a named stack or **+ New**. Type a name and press **Rename**. Set the corner, growth direction and position lock. Drag Spacing from 0 to 96 DIP or Background opacity from 0 to 100%. The selected stack updates while you drag. Release to save. Other stacks retain their own values.
+2. Choose **Join** or **Move here** for each member. For a vertical rail choose **Launchpad → Appearance → Vertical orientation**, then return to **Desktop → Layout management → Manage stacks**. Both orientations can join and anchor.
+3. Choose **Set anchor** on one member. **Earlier** and **Later** change the order. Starting from the selected anchor, the stack follows the list and wraps to the beginning. When the anchor is unavailable, the first visible member takes its place temporarily.
+4. Select **Left**, **Centre** or **Right** to align narrower items inside the widest one. Equal widths have no visible offset. The preview highlights the anchor. Check the fit message after resizing or changing orientation.
+5. Drag an unlocked member to move the group. All members must use Free to move the whole stack between screens. To move just one, detach it first. Choosing a corner clears manual placement. Removing a stack detaches its members and keeps the widgets.
+6. Lock Launchpad in Desktop for launching shortcuts. Unlock both the stack and Launchpad for dragging. Hover and bounce do not change the space reserved for the dock.
+
+A long dock can be drawn smaller to stay within the available work area. Your requested scale remains saved. Independent stacks can overlap if placed at the same corner. Use different corners or drag them apart. If a group is too tall after spacing adjustments, move a member to another stack or reduce its scale.
 
 If a corner stack runs short of height, NEXUS reduces the vertical margin, then gaps, then visible Resonance mixer rows. Open the full mixer beside App volume for all sessions. Preferred spacing returns when room becomes available. If the Desktop page warns that the stack still does not fit, reduce a widget's scale or unlink it.
 
@@ -98,9 +121,9 @@ Use **Show alignment guides**, **Snap to other widgets**, **Snap distance** and 
 
 ### Pull tabs
 
-Unlock the tab under Desktop, then drag along a screen edge or towards another edge. Tabs seek clearance from one another. The panel opens towards the available space. Drop to save the position and lock it when finished. Resonance retains monitor-aware placement; Memoir and Vesper use the primary display.
+Unlock the tab under Desktop, then drag along a screen edge or towards another edge. Tabs seek clearance from one another. The panel opens towards the available space. Drop to save the position and lock it when finished. Use Displays to position each tab independently. Each tool has one interactive panel shared across displays.
 
-Resonance and Memoir normally remain above ordinary apps, including windowed or borderless video, unless excluded under Application rules. Exclusive fullscreen, protected video and other topmost windows can cover them. Vesper never intentionally overlays other apps. Mixed-DPI and multi-display placement have known limitations; per-widget monitor replication is not included in this version.
+Resonance and Memoir normally remain above ordinary apps, including windowed or borderless video, unless excluded under Application rules. Exclusive fullscreen, protected video and other topmost windows can cover them. Vesper never intentionally overlays other apps. Test window placement across each of your displays before relying on replication.
 
 ## 4. Make NEXUS yours
 
@@ -178,6 +201,17 @@ Vitals gives a compact view of your PC, not a replacement for manufacturer diagn
 
 ### System and storage
 
+Open **Vitals → Dashboard → Monitoring and compatibility** to choose the checks you want.
+
+- **Automatic** prefers the Windows high-performance hardware adapter. It falls back to adapter flags, Windows enumeration order and dedicated memory. Where available, readings come from Windows or a supported vendor library matched to the selected PCI address. Missing or disabled readings may appear as unavailable.
+- **Compatibility** skips vendor GPU calls, temperature and storage health. Windows GPU usage counters can still run.
+- **Minimal** also skips GPU usage polling. CPU, RAM and network preferences remain independent.
+
+Check **Local adapter status** for the chosen device, adapter count, classification and providers. Estimated classifications can be inaccurate, especially with shared memory. Windows GPU usage represents the busiest reported engine of the selected device. During hybrid laptop idle periods temperature checks can be deferred. A missing temperature does not mean GPU usage failed. Retry detection after a driver or dock change. Preferences for temperature and drive health are retained when the selected mode prevents polling. After changing modes, allow several polling intervals for readings to settle. A mode change cannot cancel a driver call already in progress.
+
+Use **Diagnostic report** for a local preview of the values available to copy. Review it before copying to the Windows clipboard. The app does not send it.
+
+ 
 Enable CPU, GPU and RAM metrics, and GPU temperature where available. Open Storage to rescan drives and view available NVMe health, endurance and temperature. A missing value is unavailable, not zero. Driver and device support vary.
 
 Choose **Eco**, **Balanced** or **Performance** polling. Eco updates less frequently; Performance updates more often and can use more resources.
@@ -273,6 +307,8 @@ For a first safety check, choose an action and cancel **before confirmation**. N
 
 ## 13. Gaming and application rules
 
+Open **System → Application rules** in the sidebar. Vitals has four tabs for Dashboard, Storage, Network and Polling.
+
 Open **System → Application rules**. Choose defaults for new registrations and manual selection, then configure each registered application:
 
 - **Hide Resonance:** hides the pull tab/flyout for that foreground app.
@@ -288,7 +324,7 @@ If protected app paths cannot be inspected, use **Capture foreground app · 5s**
 ### Gaming overlay
 Enable Vitals overlay and, optionally, network telemetry and **Show network in overlay**. The two rows show CPU, GPU, GPU temperature, RAM and selected network readings. The connection indicator follows the probe route; Wi-Fi percentage appears only when enabled and available on a wireless route. Scale is adjustable from 60% to 120%. Alt+Tab away to resume desktop behaviour.
 
-Borderless and windowed games are intended targets; exclusive fullscreen or protected games may obscure the overlay. NEXUS does not inject into games or bypass anti-cheat. If you experience instability, exit NEXUS before resuming the game and report it privately with minimal details. A system crash cannot be attributed to NEXUS without investigation.
+Borderless and windowed games are intended targets; exclusive fullscreen or protected games may obscure the overlay. NEXUS does not inject into games or bypass anti-cheat. If you experience instability, exit NEXUS before resuming the game and report it privately with minimal details.
 
 ## 14. Keyboard shortcuts and diagnostics
 

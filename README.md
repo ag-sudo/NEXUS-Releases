@@ -4,7 +4,7 @@
 
 **A lightweight, native Windows desktop widget suite by 2AM Tools.**
 
-Windows 11 x64 · Portable · v0.20.2 · Unsigned beta
+Windows 11 x64 · Portable · v0.21.1 · Unsigned beta
 
 [Downloads](https://github.com/ag-sudo/NEXUS-Releases/releases) · [User guide](docs/USER_GUIDE.md) · [Privacy](docs/PRIVACY.md) · [Release history](CHANGELOG.md) · [Support](SUPPORT.md)
 
@@ -12,6 +12,12 @@ Windows 11 x64 · Portable · v0.20.2 · Unsigned beta
 > NEXUS was created using AI, including AI-generated code. This beta may contain defects, unexpected behaviour, inaccurate readings or failures that could result in loss of notes or settings. Use it only if you understand and accept these risks. Back up important data, read the [disclaimer](DISCLAIMER.md), and review the [security and privacy information](docs/PRIVACY.md) before downloading.
 >
 > The executable is unsigned. NEXUS remains in beta until 2AM Tools explicitly authorises and publishes v1.0.
+
+> **Multi-monitor support — Experimental**
+>
+> You can move widgets between monitors, show them on all displays or assign them to selected screens. Each display supports up to five independent stacks. These features passed automated simulations. Testing on physical multi-monitor setups is still pending.
+>
+> If you use multiple monitors, we welcome [feedback](https://github.com/ag-sudo/NEXUS-Releases/issues/new/choose) on mixed resolutions, different scaling settings, widget placement and what happens when you disconnect or reconnect a display.
 
 ## A desktop that works for you
 
@@ -30,7 +36,7 @@ Windows 11 x64 · Portable · v0.20.2 · Unsigned beta
 
 - 15 distinct themes and 75 bundled wallpapers, with configurable rotation and custom imports.
 - Wallpaper-aware accents, Windows accent synchronisation, theme-aware typography and opacity controls.
-- Intelligent stacking or free placement, with flexible widget visibility and visual profiles.
+- Per-widget display assignments, replication and up to five stacks per display, with flexible widget visibility and visual profiles.
 - Application rules, explicit gaming exclusions and a lightweight overlay for supported windowed or borderless games.
 
 ### Theme gallery
@@ -49,11 +55,11 @@ The images below are actual bundled wallpaper previews, not screenshots of the w
 
 ## Download and run
 
-1. Open [Releases](https://github.com/ag-sudo/NEXUS-Releases/releases) and select the v0.20.2 beta.
+1. Open [Releases](https://github.com/ag-sudo/NEXUS-Releases/releases) and select the v0.21.1 beta.
 2. Download the full portable archive and the corresponding SHA-256 checksum file. Do not download GitHub's automatically generated source archives to install the app.
 3. Verify the download using the [checksum instructions](SUPPORT.md#verify-a-download).
 4. Extract the entire ZIP to a writable folder you control, keep `bin` and `assets` together, and launch `bin/NEXUS.exe` as a normal Windows user.
-5. Open Control Centre from the tray icon and confirm version 0.20.2 in About.
+5. Open Control Centre from the tray icon and confirm version 0.21.1 in About.
 
 Do not run with elevated privileges or disable security features to use NEXUS. If Windows or antivirus software blocks the app, review the reason before proceeding.
 

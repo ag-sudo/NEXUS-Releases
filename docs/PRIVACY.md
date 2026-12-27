@@ -1,4 +1,4 @@
-# NEXUS 0.20.2 security and privacy
+# NEXUS 0.21.1 security and privacy
 
 ## Trust boundary
 
@@ -36,7 +36,7 @@ NEXUS does not request online favicons or contact domains during matching. A mat
 
 Direct file inspection is limited to fixed-drive paths with checks for reparse points, offline files and device syntax. Local shortcut inspection reads the LinkInfo block without asking the shell to execute or resolve the target. Image imports use a 2 MiB byte limit, PNG dimensions up to 2048 × 2048 and a limited ICO frame reader. The SVG subset allows a root, filled paths with M/L/H/V/C/Q/Z commands, rectangles and circles with up to 64 shapes. It uses a bounded geometry reader without a browser, network resolver or scripting engine. General SVG features such as text, strokes, transforms, image links, arcs and scripting are unsupported. Windows GDI+ decodes PNG and draws the coverage masks. Unsupported artwork may be rejected or simplified. Keep Windows updated.
 
-The app stores unencrypted masks locally. They can reveal which software you use. Removing a shortcut does not delete a shared mask. Delete unused masks in Custom. Never send an entire settings backup as a bug report. See the [user guide](USER_GUIDE.md#17-back-up-restore-and-remove) for safe rollback.
+The app stores unencrypted masks locally. They can reveal which software you use. Removing a shortcut does not delete a shared mask. Delete unused masks in Custom. Never send an entire settings backup as a bug report. See the [user guide](USER_GUIDE.md) for safe rollback.
 
 ## Vesper power actions
 
@@ -69,3 +69,9 @@ Timed capture starts disabled. Aggregates remain in process memory. The capture 
 ## Changes in 0.20.2
 
 During an ordinary Windows location recheck, Horizon may send the previous detected city-scale coordinates to its existing forecast endpoint. It defers when awaiting permission. Windows denial clears primary weather and prevents further primary lookups while denied. Previously sent requests cannot be recalled. Refresh timestamps, deferral reasons and paint totals stay in memory. The new tooltip uses the existing adapter sample and performs no additional connection test.
+
+## Display and monitoring data in 0.21.1
+
+The local settings and saved visual profiles can contain display keys, assignments, offsets and custom stack names. Treat them as private. The copyable report is built from selected fields including version, screen dimensions, DPI, monitoring flags, provider status and counters. It excludes notes, process lists, device names, file paths and custom stack names. Selecting Copy replaces the Windows clipboard contents. Windows clipboard history or sync may retain the text. No automatic submission is implemented.
+
+Automatic GPU polling can query Windows adapter performance data and use an installed NVML provider on eligible desktops when the PCI address is available. The selected adapter name and estimated type appear locally. The copyable report omits names and device addresses. Compatibility avoids this library. Minimal skips GPU probing. Both limit drive health queries. This build has no hardware certification.
