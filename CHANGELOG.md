@@ -4,6 +4,7 @@ The first public beta was v0.18.1. Versions 0.19.0 through 0.20.1 were intermedi
 
 | Release | Highlights |
 | --- | --- |
+| 0.21.1 | Experimental multi-monitor support. Display assignments, per-display stacks, Launchpad anchors, GPU selection and polling controls, diagnostic previews and updated Resonance artwork. Includes changes from the internal v0.21.0 build. |
 | 0.20.2 | Resonance hover repaint bounds and diagnostics, Horizon weather refresh recovery and the theme-aware Vitals VPN card. Unsigned beta. |
 | 0.20.1 | Stack recovery, consistent snapping, fixed Resonance width, gradient and hover rendering, sidebar icons, route-aware VPN status and local diagnostic captures. Unsigned test beta. |
 | 0.20.0 | Local icon matching and imports, 159 monochrome symbols, three Launchpad tabs, application rules, output gradient and unified tab snapping. Unsigned test beta. |
