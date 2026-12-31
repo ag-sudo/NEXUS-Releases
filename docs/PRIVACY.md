@@ -1,4 +1,4 @@
-# NEXUS 0.21.1 security and privacy
+# NEXUS 0.24.2 security and privacy
 
 ## Trust boundary
 
@@ -36,7 +36,7 @@ NEXUS does not request online favicons or contact domains during matching. A mat
 
 Direct file inspection is limited to fixed-drive paths with checks for reparse points, offline files and device syntax. Local shortcut inspection reads the LinkInfo block without asking the shell to execute or resolve the target. Image imports use a 2 MiB byte limit, PNG dimensions up to 2048 × 2048 and a limited ICO frame reader. The SVG subset allows a root, filled paths with M/L/H/V/C/Q/Z commands, rectangles and circles with up to 64 shapes. It uses a bounded geometry reader without a browser, network resolver or scripting engine. General SVG features such as text, strokes, transforms, image links, arcs and scripting are unsupported. Windows GDI+ decodes PNG and draws the coverage masks. Unsupported artwork may be rejected or simplified. Keep Windows updated.
 
-The app stores unencrypted masks locally. They can reveal which software you use. Removing a shortcut does not delete a shared mask. Delete unused masks in Custom. Never send an entire settings backup as a bug report. See the [user guide](USER_GUIDE.md) for safe rollback.
+The app stores unencrypted masks locally. They can reveal which software you use. Removing a shortcut does not delete a shared mask. Delete unused masks in Custom. Never send an entire settings backup as a bug report. See [backup and restore](USER_GUIDE.md#17-back-up-restore-and-remove).
 
 ## Vesper power actions
 
@@ -75,3 +75,26 @@ During an ordinary Windows location recheck, Horizon may send the previous detec
 The local settings and saved visual profiles can contain display keys, assignments, offsets and custom stack names. Treat them as private. The copyable report is built from selected fields including version, screen dimensions, DPI, monitoring flags, provider status and counters. It excludes notes, process lists, device names, file paths and custom stack names. Selecting Copy replaces the Windows clipboard contents. Windows clipboard history or sync may retain the text. No automatic submission is implemented.
 
 Automatic GPU polling can query Windows adapter performance data and use an installed NVML provider on eligible desktops when the PCI address is available. The selected adapter name and estimated type appear locally. The copyable report omits names and device addresses. Compatibility avoids this library. Minimal skips GPU probing. Both limit drive health queries. This build has no hardware certification.
+
+## Keyboard actions in 0.23.0
+
+The existing RegisterHotKey mechanism registers only assigned and enabled combinations. The focused Control Centre reads candidate combinations while recording. There is no keyboard hook, keystroke log or shortcut telemetry. Chords and mode flags are stored locally in settings.ini. Registration can conflict with other programs. Pause or clear bindings before using overlapping shortcuts in a DAW or game. Vesper quick access can open or dismiss the panel only. Its separate confirmation, countdown and cancellation logic remains in place.
+
+The shortcut editor tests a candidate with a temporary Windows registration and releases that test registration. Drafts are held in memory until Save or dismissal. Windows can still refuse a binding at save time. Cancelling a draft leaves the saved combination unchanged.
+
+## Windows Default
+
+The bundled Blue Hour wallpaper and preview are local image files. Selecting this theme requires no new permission, download, network endpoint or startup task. New installations keep the current desktop background. Existing wallpaper preferences, including automatic theme following, remain effective. Back up the entire NEXUS data folder before changing versions.
+
+## Pull tab visuals
+
+The tab icon and hover changes use local drawing and window messages. They add no network requests, permissions or stored settings. Vesper retains its existing confirmation and cancellation checks.
+
+## Profile schedules and layout migration
+
+Exported local profiles may reveal theme preferences and scheduled times. Import ignores scheduling and retains its existing visual-only restrictions. Layout migration and position locks use the existing local files. No new network endpoints, background services or privileges are required.
+
+
+**Upgrading from v0.21.1?** This version converts saved stack layouts. Open **General → Open settings folder**, save your notes and exit NEXUS from the tray. Back up the entire folder (usually `%LOCALAPPDATA%\NEXUS`) and keep the old program folder. Extract v0.24.2 separately. Both versions normally share the same data.
+
+**To roll back**, exit NEXUS and make a separate copy of the latest data to preserve new notes. Restore the complete pre-upgrade data folder while both versions are closed, then launch the older executable.

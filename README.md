@@ -1,76 +1,71 @@
-<p align="center"><img src="assets/NEXUS.png" width="88" alt="NEXUS Fold icon"></p>
+<p align="center"><img src="assets/NEXUS.png" width="84" alt="NEXUS Fold"></p>
 
-# NEXUS ![Beta](assets/beta.svg)
+# NEXUS
 
-**A lightweight, native Windows desktop widget suite by 2AM Tools.**
+**Windows 11 x64 · v0.24.2 Beta · 2AM Tools**
 
-Windows 11 x64 · Portable · v0.21.1 · Unsigned beta
+Keep the time, your shortcuts, system readings and audio controls on your desktop. Choose the widgets you use, arrange them in a stack or move them independently, and bring notes or playback controls into reach from a screen edge.
 
-[Downloads](https://github.com/ag-sudo/NEXUS-Releases/releases) · [User guide](docs/USER_GUIDE.md) · [Privacy](docs/PRIVACY.md) · [Release history](CHANGELOG.md) · [Support](SUPPORT.md)
+[Download the portable ZIP](https://github.com/ag-sudo/NEXUS-Releases/releases) · [User guide](docs/USER_GUIDE.md) · [What’s new](docs/RELEASE_NOTES.md)
 
-> [!WARNING]
-> NEXUS was created using AI, including AI-generated code. This beta may contain defects, unexpected behaviour, inaccurate readings or failures that could result in loss of notes or settings. Use it only if you understand and accept these risks. Back up important data, read the [disclaimer](DISCLAIMER.md), and review the [security and privacy information](docs/PRIVACY.md) before downloading.
->
-> The executable is unsigned. NEXUS remains in beta until 2AM Tools explicitly authorises and publishes v1.0.
+[![Windows Default with Blue Hour. Vitals sits on the left, Launchpad along the bottom and three widgets share the right edge.](assets/screenshots/windows-default.webp)](assets/screenshots/windows-default.webp)
 
-> **Multi-monitor support — Experimental**
->
-> You can move widgets between monitors, show them on all displays or assign them to selected screens. Each display supports up to five independent stacks. These features passed automated simulations. Testing on physical multi-monitor setups is still pending.
->
-> If you use multiple monitors, we welcome [feedback](https://github.com/ag-sudo/NEXUS-Releases/issues/new/choose) on mixed resolutions, different scaling settings, widget placement and what happens when you disconnect or reconnect a display.
+*Windows Default with Blue Hour. Vitals sits on the left, Launchpad along the bottom and three widgets share the right edge.*
 
-## A desktop that works for you
+> **Unsigned beta created with AI.** Read the [risk notice](DISCLAIMER.md) and [privacy guide](docs/PRIVACY.md). Keep backups of notes and settings. Leave Windows security protections enabled.
 
-| Widget | What it does |
-| --- | --- |
-| Horizon | Clock and weather for a primary location and up to three additional locations |
-| Meridian | Compare dates and times across time zones from Horizon |
-| Almanac | A compact date calendar |
-| Launchpad | Shortcut dock with reorganised settings, local icon matching and custom artwork |
-| Memoir | Local scratchpad with rich-text formatting and note tabs |
-| Resonance | Audio devices, per-app volume and media controls |
-| Vesper | Desktop-only power controls with confirmation and a cancellable countdown |
-| Vitals | System health, storage, network metrics and a compact gaming overlay |
+**Upgrading from v0.21.1?** This version converts saved stack layouts. Open **General → Open settings folder**, save your notes and exit NEXUS from the tray. Back up the entire folder (usually `%LOCALAPPDATA%\NEXUS`) and keep the old program folder. Extract v0.24.2 separately. Both versions normally share the same data.
 
-### Make it yours
+## Get started
 
-- 15 distinct themes and 75 bundled wallpapers, with configurable rotation and custom imports.
-- Wallpaper-aware accents, Windows accent synchronisation, theme-aware typography and opacity controls.
-- Per-widget display assignments, replication and up to five stacks per display, with flexible widget visibility and visual profiles.
-- Application rules, explicit gaming exclusions and a lightweight overlay for supported windowed or borderless games.
+1. Download the full portable ZIP and checksum file from Releases. [Verify the ZIP](SUPPORT.md#verify-a-download) before extracting it.
+2. Keep **bin**, **assets** and **docs** together. Run `NEXUS\bin\NEXUS.exe` as a normal user.
+3. Open **Control Centre** from the notification area. Choose **Widgets**, then **Desktop** to arrange them.
+4. Try **Windows Default** or one of 15 other themes. The 76 bundled wallpapers are optional. A fresh installation keeps your current background.
 
-### Theme gallery
+## What would you like to do?
 
-The images below are actual bundled wallpaper previews, not screenshots of the widget interface.
+| Task | Open |
+|---|---|
+| Check time and weather or compare cities | Horizon and its Meridian globe |
+| Browse dates | Almanac |
+| Launch apps, files and links | Launchpad |
+| Check CPU, GPU, drives or network usage | Vitals with Relay |
+| Mix app volumes or control playback | Resonance |
+| Format a quick note | Memoir |
+| Schedule sleep, restart or shutdown with confirmation | Vesper |
 
-| AXIOM | KOAN | PIXEL |
-| :---: | :---: | :---: |
-| ![AXIOM wallpaper](assets/themes/axiom.jpg) | ![KOAN wallpaper](assets/themes/koan.jpg) | ![PIXEL wallpaper](assets/themes/pixel.jpg) |
-| Orbital HUD | Midnight ink | 8-bit nostalgia |
+## Arrange a stack
 
-| NOCTURNE | ASTRAL | VANGUARD |
-| :---: | :---: | :---: |
-| ![NOCTURNE wallpaper](assets/themes/nocturne.jpg) | ![ASTRAL wallpaper](assets/themes/astral.jpg) | ![VANGUARD wallpaper](assets/themes/vanguard.jpg) |
-| Rain and neon | Celestial | Tactical command |
+In **Desktop → Layout management → Manage stacks**, choose the members and their order. Set the anchor to keep one widget in place while the others adjust. Use **Widget position locks** to lock all eight items or unlock just one. Check the separate stack lock if the group will not move.
 
-## Download and run
+> **Experimental multi-monitor support**  
+> Display assignments and replication have been tested in simulations. Physical multi-monitor testing remains open. [Tell us](https://github.com/ag-sudo/NEXUS-Releases/issues/new/choose) how widgets behave with different resolutions, scaling, screen positions and reconnects.
 
-1. Open [Releases](https://github.com/ag-sudo/NEXUS-Releases/releases) and select the v0.21.1 beta.
-2. Download the full portable archive and the corresponding SHA-256 checksum file. Do not download GitHub's automatically generated source archives to install the app.
-3. Verify the download using the [checksum instructions](SUPPORT.md#verify-a-download).
-4. Extract the entire ZIP to a writable folder you control, keep `bin` and `assets` together, and launch `bin/NEXUS.exe` as a normal Windows user.
-5. Open Control Centre from the tray icon and confirm version 0.21.1 in About.
+## Same desktop, different themes
 
-Do not run with elevated privileges or disable security features to use NEXUS. If Windows or antivirus software blocks the app, review the reason before proceeding.
+Select a screenshot to see it at full size.
 
-## Updates and local data
+| PIXEL | ODYSSEY |
+|---|---|
+| [![PIXEL with a vertical Launchpad](assets/screenshots/pixel.webp)](assets/screenshots/pixel.webp) | [![ODYSSEY with gold accents](assets/screenshots/odyssey.webp)](assets/screenshots/odyssey.webp) |
 
-Existing users: save notes, exit NEXUS, and back up `%LOCALAPPDATA%\NEXUS` before upgrading. See the [user guide](docs/USER_GUIDE.md#16-where-your-data-lives) for the complete storage locations and backup/restore instructions.
+## Personalise your desktop
 
-Memoir notes are stored as readable local text without app-level encryption. Weather and location search contact Open-Meteo; optional network probes contact the configured destination. Read the [privacy guide](docs/PRIVACY.md) for data flows and controls.
+[![Choose a theme, adjust the accent and preview the result in Control Centre. KOAN is selected here.](assets/screenshots/appearance.webp)](assets/screenshots/appearance.webp)
 
-## Feedback
+*Choose a theme, adjust the accent and preview the result in Control Centre. KOAN is selected here.*
 
-[Report a bug or request a feature](https://github.com/ag-sudo/NEXUS-Releases/issues/new/choose). Do not include personal notes, credentials, full paths, device identifiers or private settings. Report vulnerabilities privately using the [security policy](SECURITY.md).
+[![The ANIMA collection includes Last Train Home. Browse 76 bundled wallpapers or add your own.](assets/screenshots/wallpapers-anima.webp)](assets/screenshots/wallpapers-anima.webp)
 
-This is the official public distribution repository; it does not contain the NEXUS development source. No project-wide open-source licence is offered. Third-party notices remain applicable; see [icon credits](assets/ATTRIBUTION.txt) · [Material Design Icons licence](assets/MDI-LICENSE.txt). Artwork previews are from the bundled NEXUS theme collection.
+*The ANIMA collection includes Last Train Home. Browse 76 bundled wallpapers or add your own.*
+
+## Get help
+
+[Support and recovery](SUPPORT.md) · [Report a problem](https://github.com/ag-sudo/NEXUS-Releases/issues/new/choose) · [Report a security concern privately](SECURITY.md) · [Release history](CHANGELOG.md)
+
+Memoir saves readable text locally. Review screenshots and diagnostic reports for personal details before sharing.
+
+[Icon credits](assets/ATTRIBUTION.txt) · [Material Design Icons licence](assets/MDI-LICENSE.txt)
+
+This distribution contains no development source. No project-wide open-source licence is offered. NEXUS remains in beta until 2AM Tools approves v1.0.
