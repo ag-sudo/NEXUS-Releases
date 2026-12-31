@@ -2,6 +2,9 @@
 
 **Version 0.24.2 Beta · Windows 11 x64 · 2AM Tools**
 
+> **Dark mode recommended**  
+> NEXUS is designed for Windows 11 Dark Mode. In Light Mode, some widgets and controls may be harder to read. To switch, open **Settings → Personalisation → Colours → Choose your mode** and select **Dark**.
+
 NEXUS is a lightweight collection of desktop tools: a clock, weather, calendar, shortcut dock, computer and network monitor, audio controls, notes, and power controls. Choose the widgets you want, arrange them on your Windows desktop, and personalise them with themes, wallpapers and your own layout.
 
 > **Before you start:** NEXUS is an unsigned beta created using AI, including AI-generated code and artwork. Unexpected behaviour, inaccurate readings and loss of notes or settings are possible. Keep backups. Do not disable Windows or antivirus security to run it. Do not rely on NEXUS for critical monitoring or as your only copy of important information.
