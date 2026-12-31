@@ -2,6 +2,9 @@
 
 Windows 11 x64 · Portable · Unsigned · 2AM Tools
 
+> **Dark mode recommended**  
+> NEXUS is designed for Windows 11 Dark Mode. In Light Mode, some widgets and controls may be harder to read. To switch, open **Settings → Personalisation → Colours → Choose your mode** and select **Dark**.
+
 **Upgrading from v0.21.1?** This version converts saved stack layouts. Open **General → Open settings folder**, save your notes and exit NEXUS from the tray. Back up the entire folder (usually `%LOCALAPPDATA%\NEXUS`) and keep the old program folder. Extract v0.24.2 separately. Both versions normally share the same data.
 
 ## What changed since v0.21.1

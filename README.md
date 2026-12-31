@@ -4,6 +4,11 @@
 
 **Windows 11 x64 · v0.24.2 Beta · 2AM Tools**
 
+![Dark mode recommended](assets/dark-mode.svg)
+
+> **Dark mode recommended**  
+> NEXUS is designed for Windows 11 Dark Mode. In Light Mode, some widgets and controls may be harder to read. To switch, open **Settings → Personalisation → Colours → Choose your mode** and select **Dark**.
+
 Keep the time, your shortcuts, system readings and audio controls on your desktop. Choose the widgets you use, arrange them in a stack or move them independently, and bring notes or playback controls into reach from a screen edge.
 
 [Download the portable ZIP](https://github.com/ag-sudo/NEXUS-Releases/releases) · [User guide](docs/USER_GUIDE.md) · [What’s new](docs/RELEASE_NOTES.md)
