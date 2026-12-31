@@ -1,10 +1,20 @@
 # NEXUS — User guide
 
-**Version 0.21.1 Beta · Windows 11 x64 · 2AM Tools**
+**Version 0.24.2 Beta · Windows 11 x64 · 2AM Tools**
 
 NEXUS is a lightweight collection of desktop tools: a clock, weather, calendar, shortcut dock, computer and network monitor, audio controls, notes, and power controls. Choose the widgets you want, arrange them on your Windows desktop, and personalise them with themes, wallpapers and your own layout.
 
 > **Before you start:** NEXUS is an unsigned beta created using AI, including AI-generated code and artwork. Unexpected behaviour, inaccurate readings and loss of notes or settings are possible. Keep backups. Do not disable Windows or antivirus security to run it. Do not rely on NEXUS for critical monitoring or as your only copy of important information.
+
+### Your first five minutes
+
+1. Extract the full ZIP and open `NEXUS\bin\NEXUS.exe`. Look for the Fold icon beside the Windows clock.
+2. Open **Control Centre → Widgets**. Start with Horizon for the time and Almanac for the calendar. Add Vitals if you want system readings.
+3. Choose **Desktop → Layout management → Manage stacks** and group the widgets. Keep Horizon at the top right, then try changing the spacing.
+4. Open **Appearance** and adjust the background until the text is easy to read. A fresh setup keeps your existing wallpaper.
+5. Close Control Centre with **X**. Your widgets stay on the desktop. Use **Exit NEXUS** in the tray when you want to quit.
+
+If you’re upgrading, [back up your layout and notes first](#updating-from-an-older-version).
 
 ## Contents
 
@@ -31,21 +41,21 @@ NEXUS is a lightweight collection of desktop tools: a clock, weather, calendar, 
 
 ### First installation
 
-1. Download the **full portable ZIP** and SHA-256 file from the [official releases](https://github.com/ag-sudo/NEXUS-Releases/releases). Choose the portable package under Assets, avoiding the automatic source archives.
+1. Get **NEXUS_v0.24.2_public_portable.zip** and **NEXUS_v0.24.2_public_SHA256.txt** from [GitHub Releases](https://github.com/ag-sudo/NEXUS-Releases/releases). Skip the automatically generated source archives.
 2. In the folder containing the download, open PowerShell and run:
    ```powershell
-   Get-FileHash -Algorithm SHA256 .\NEXUS_v0.21.1_public_portable.zip
+   Get-FileHash -Algorithm SHA256 .\NEXUS_v0.24.2_public_portable.zip
    ```
    Compare the complete result to the supplied portable checksum. Stop on a mismatch. A checksum verifies integrity, not publisher identity.
-3. Extract the entire archive into a folder you control, for example Documents\NEXUS-0.21.1. Keep the extracted **bin**, **assets** and **docs** folders together.
+3. Extract the entire archive into a folder you control, for example Documents\NEXUS-0.24.2. Keep the extracted **bin**, **assets** and **docs** folders together.
 4. Run `NEXUS\bin\NEXUS.exe` as your ordinary Windows user. Do not run as administrator.
-5. Find the Fold icon (the turquoise NEXUS mark) in the notification area near the Windows clock. The icon may be in the hidden-icons menu. Open **Control Centre** from the tray and confirm version **0.21.1** in **About**.
+5. Find the Fold icon (the turquoise NEXUS mark) in the notification area near the Windows clock. The icon may be in the hidden-icons menu. Open **Control Centre** from the tray and confirm version **0.24.2** in **About**.
 
 There is no installer. Closing Control Centre using its X does not close NEXUS. Use **Exit NEXUS** from the tray to stop it. Launching NEXUS again while it is already running opens its controls.
 
 ### Updating from an older version
 
-For v0.21.1, use the full portable ZIP, including when upgrading from v0.20.2 or v0.21.0. Do not overwrite just the EXE or use an update ZIP from a different version.
+**Before starting v0.24.2**, back up your settings. The new layout format replaces the old one on save. Use the full portable package for this upgrade.
 
 1. Save your Memoir notes (Ctrl+S), record any important layout and audio preferences, and open **General → Open settings folder**.
 2. Exit NEXUS from the tray; back up the entire settings folder (normally `%LOCALAPPDATA%\NEXUS`). Keep your previous program folder.
@@ -55,6 +65,10 @@ For v0.21.1, use the full portable ZIP, including when upgrading from v0.20.2 or
 Different copies normally share the same data folder. Never run multiple versions for comparison at the same time. Keep the matching old backup for rollback. See [backup and restore](#17-back-up-restore-and-remove).
 
 ## 2. Find your way around
+
+[![One possible layout using Windows Default and the optional Blue Hour wallpaper.](../assets/screenshots/windows-default.webp)](../assets/screenshots/windows-default.webp)
+
+*One possible layout using Windows Default and the optional Blue Hour wallpaper.*
 
 | Tool | What it does | Where it appears |
 |---|---|---|
@@ -73,19 +87,28 @@ A pull tab is a small handle on a screen edge. Hover or click to reveal its pane
 
 **A suggested first setup:** enable Horizon, Almanac and Vitals; use the Intelligent stack at the top-right; position and lock Launchpad near a screen edge; enable Memoir and Resonance if you need them. Leave Vesper off until you have read its confirmation and cancellation behaviour.
 
+### Which changes need saving?
+
+The banner follows the current theme. Use the highlighted sidebar entry and the underlined tab to see where you are. The right side of each switch is the on position. Checked boxes show a tick. Wheel over a long option list to move through it. Use the page scrollbar outside the list.
+
+On **Vitals → Dashboard**, the monitoring switches use the existing temperature, storage and network settings. Hardware polling preferences still determine which readings are available. Under **Horizon → Locations**, changing a display name leaves the weather location unchanged. Clearing an additional location checkbox pauses that location and keeps its settings.
+
+**Desktop → Displays and assignments**, **Manage stacks** and **Interface preferences** apply changes as you make them. **Done** and Esc return to the previous page with those changes retained. Scroll within larger panels to reach all controls. Widget position locks also apply immediately. Shortcut edits still require **Save**.
+
 ## 3. Arrange your desktop
 
 ### Move and lock widgets
 
-Open **Desktop → Widget position locks**. Unlock the item you want to move, drag it, then lock it again to avoid accidental movement. A lock prevents manual dragging; linked layouts can still move automatically as their contents change. Resonance's desktop widget and pull tab have separate locks.
+Open **Desktop → Widget position locks → Configure**. Toggle a lock to apply it immediately. Use Done, Esc or an outside click to close the panel. These actions keep the change. Lock the item again after dragging. A lock prevents manual dragging; linked layouts can still move automatically as their contents change. Resonance's desktop widget and pull tab have separate locks.
+
+**Desktop → Widget position locks** shows On or Off for each of eight items, including the Resonance pull tab. **Lock all** takes effect immediately. Mixed means some items are locked. Click once to lock all eight and again to unlock all eight. The separate stack position lock still applies.
 
 ### Intelligent stack or free layout
 
-> **Multi-monitor support — Experimental**
->
-> You can move widgets between monitors, show them on all displays or assign them to selected screens. Each display supports up to five independent stacks. These features passed automated simulations. Testing on physical multi-monitor setups is still pending.
->
-> If you use multiple monitors, we welcome [feedback](https://github.com/ag-sudo/NEXUS-Releases/issues/new/choose) on mixed resolutions, different scaling settings, widget placement and what happens when you disconnect or reconnect a display.
+> **Experimental multi-monitor support**  
+> Display assignments and replication have been tested in simulations. Physical multi-monitor testing remains open. [Tell us](https://github.com/ag-sudo/NEXUS-Releases/issues/new/choose) how widgets behave with different resolutions, scaling, screen positions and reconnects.
+
+**One monitor?** Leave widgets on **Free** and skip to **Manage stacks**.
 
 **Desktop → Layout management → Displays and assignments** controls Horizon, Launchpad, Almanac, Vitals, Resonance and the three pull tabs. Choose **Next display** to cycle through connected monitors. Display numbers are local to NEXUS and can differ from Windows numbering.
 
@@ -99,7 +122,7 @@ Use **Desktop → Layout management → Manage stacks** to open the expanded lay
 
 1. Select a named stack or **+ New**. Type a name and press **Rename**. Set the corner, growth direction and position lock. Drag Spacing from 0 to 96 DIP or Background opacity from 0 to 100%. The selected stack updates while you drag. Release to save. Other stacks retain their own values.
 2. Choose **Join** or **Move here** for each member. For a vertical rail choose **Launchpad → Appearance → Vertical orientation**, then return to **Desktop → Layout management → Manage stacks**. Both orientations can join and anchor.
-3. Choose **Set anchor** on one member. **Earlier** and **Later** change the order. Starting from the selected anchor, the stack follows the list and wraps to the beginning. When the anchor is unavailable, the first visible member takes its place temporarily.
+3. Use **Earlier** and **Later** to order the members. With **Down**, the list runs from top to bottom. **Up** reverses the direction. **Automatic** follows the corner. Choose **Set anchor** on any visible member to hold its current position while spacing or sizes change. This keeps the order intact. If you hide that widget, the next visible member or the preceding one temporarily takes its place. When the group reaches a screen edge, it shifts to fit.
 4. Select **Left**, **Centre** or **Right** to align narrower items inside the widest one. Equal widths have no visible offset. The preview highlights the anchor. Check the fit message after resizing or changing orientation.
 5. Drag an unlocked member to move the group. All members must use Free to move the whole stack between screens. To move just one, detach it first. Choosing a corner clears manual placement. Removing a stack detaches its members and keeps the widgets.
 6. Lock Launchpad in Desktop for launching shortcuts. Unlock both the stack and Launchpad for dragging. Hover and bounce do not change the space reserved for the dock.
@@ -108,7 +131,13 @@ A long dock can be drawn smaller to stay within the available work area. Your re
 
 If a corner stack runs short of height, NEXUS reduces the vertical margin, then gaps, then visible Resonance mixer rows. Open the full mixer beside App volume for all sessions. Preferred spacing returns when room becomes available. If the Desktop page warns that the stack still does not fit, reduce a widget's scale or unlink it.
 
+**Try a fixed middle widget.** Put Horizon, Resonance and Almanac in that order, choose **Down** and set Resonance as anchor. Increase spacing. Horizon moves up and Almanac moves down. To move the group, drag an unlocked member. If a screen edge gets in the way, the group shifts to fit.
+
 ### Snap and align
+
+[![Resonance anchors the RHS stack between Horizon and Almanac. Its stack position is locked. Turn that lock off before moving the group.](../assets/screenshots/stack.webp)](../assets/screenshots/stack.webp)
+
+*Resonance anchors the RHS stack between Horizon and Almanac. Its stack position is locked. Turn that lock off before moving the group.*
 
 | Mode | Behaviour |
 |---|---|
@@ -125,11 +154,21 @@ Unlock the tab under Desktop, then drag along a screen edge or towards another e
 
 Resonance and Memoir normally remain above ordinary apps, including windowed or borderless video, unless excluded under Application rules. Exclusive fullscreen, protected video and other topmost windows can cover them. Vesper never intentionally overlays other apps. Test window placement across each of your displays before relying on replication.
 
+All three use the matching Control Centre icons. Hovering brightens the background and slightly enlarges the icon, even with idle opacity at 100%. Disabling motion makes the change immediate. Each tab retains its own opening and collapse delays. Windows Default rounds the tabs and the outer edge of the Resonance flyout. Vesper still shows the selected action and countdown when appropriate.
+
 ## 4. Make NEXUS yours
 
 ### Themes, colours and fonts
 
-Choose one of 15 themes: AXIOM, EDEN, NOCTURNE, ECLIPSE, MONOLITH, RETROWAVE, AETHER, KOAN, ASTRAL, VANGUARD, ERUDITE, DREAD, ANIMA, ODYSSEY and PIXEL. AXIOM was formerly named NEXUS; the original stored key `nexus` is retained.
+[![Appearance shows all 16 themes. The check mark identifies KOAN and the preview shows the Vermilion accent.](../assets/screenshots/appearance.webp)](../assets/screenshots/appearance.webp)
+
+*Appearance shows all 16 themes. The check mark identifies KOAN and the preview shows the Vermilion accent.*
+
+**Windows Default** is selected on a new installation without settings. This dark theme uses Segoe UI, blue accents and charcoal surfaces. Start with 80% background opacity. Try 40% for more scenery, 0% for just the content or 100% for a solid background. Labels and controls retain their colour. Pull tabs have separate idle fade controls. A linked stack can override individual backgrounds.
+
+Upgrading keeps your theme, scale, opacity and wallpaper preferences. Select **Appearance → Windows Default** to try the new design. If your accent or typeface looks different, check your saved colour and font overrides. A scheduled switch can also change the theme.
+
+The 16 choices are Windows Default, AXIOM, EDEN, NOCTURNE, ECLIPSE, MONOLITH, RETROWAVE, AETHER, KOAN, ASTRAL, VANGUARD, ERUDITE, DREAD, ANIMA, ODYSSEY and PIXEL. AXIOM was formerly named NEXUS; the original stored key `nexus` is retained.
 
 - Choose a palette swatch or custom HEX accent, **Adaptive accent** to sample wallpaper colours, or **Windows accent** to follow the Windows system colour.
 - Windows accent follows the system across themes and monitors. To make it wallpaper-driven, set Windows **Settings → Personalisation → Colours → Accent colour → Automatic**. A colour can remain unchanged if Windows does not change it. Choosing a palette swatch exits sync mode.
@@ -137,11 +176,46 @@ Choose one of 15 themes: AXIOM, EDEN, NOCTURNE, ECLIPSE, MONOLITH, RETROWAVE, AE
 - Choose display and interface fonts separately, including a local font. Restore a Windows font if a custom font is missing or clips.
 - Adjust widget scale, background opacity and linked-stack opacity. Opacity affects the panel background, not the values and icons. **Preserve theme artwork** retains motifs at zero fill; **Wallpaper-aware contrast** helps on busy images.
 
+**Custom colour** opens a panel with the current and selected swatches. Apply the selected colour or the entered HEX values. In Typography, choose Custom and use Browse for either font. Select a row or import a local TTF or OTF, then choose Apply font. Cancel or Esc discards the selection.
+
+**Open desktop preview** displays the current layout. Use the zoom controls and Fit to inspect it. Done or Esc returns to Appearance at the previous scroll position.
+
+The theme schedule and adaptive monitor lists open over the existing form. Scroll using the mouse wheel, drag the thin scroll indicator, or use the arrow keys and Enter. Esc or an outside click dismisses the list.
+
 ### Wallpapers and schedules
 
-Each theme includes five QHD wallpapers (75 in total). In wallpaper settings, select a picture, browse to import more, remove entries, shuffle or enable rotation every 30 minutes, hour or 24 hours. **Restore bundled defaults** restores removed built-in choices. Imported copies are managed locally; deleting a managed entry does not delete the original. Rotation pauses during active gaming.
+NEXUS leaves the desktop wallpaper alone on first launch. To try **Blue Hour**, open the wallpaper library, choose Windows Default, select Blue Hour and use **Apply only this wallpaper**. To keep your current background when switching themes, choose **Keep current wallpaper** first. Follow active theme can change the background when switching. The 15 original themes each include five QHD images, making 76 in all. Add your own images to Windows Default for rotation. In wallpaper settings, select a picture, browse to import more, remove entries, shuffle or enable rotation every 30 minutes, hour or 24 hours. **Restore bundled defaults** restores removed built-in choices. Imported copies are managed locally; deleting a managed entry does not delete the original. Rotation pauses during active gaming.
 
-Choose two different themes and changeover times for a scheduled day/night setup. Save a visual setup in one of six named profile slots; load, import or export a profile as a local INI. Profiles are visual presets, not full backups of your notes or usage history.
+[![The Last Kingdom is selected in ODYSSEY. Choose Apply only this wallpaper to change the background while keeping your theme.](../assets/screenshots/wallpapers-odyssey.webp)](../assets/screenshots/wallpapers-odyssey.webp)
+
+*The Last Kingdom is selected in ODYSSEY. Choose Apply only this wallpaper to change the background while keeping your theme.*
+
+### Schedule two themes
+
+1. Open **Appearance → Theme scheduling** and turn on **Enable theme scheduling**.
+2. Choose **ANIMA** for Theme 1 and set **08:00 AM**. Choose **DREAD** for Theme 2 and set **10:00 PM**. Press Enter or click outside each time field to save.
+3. Check **Daily schedule**. ANIMA runs for 14 hours. DREAD covers the remaining 10 hours, crossing midnight and ending at 8 AM the following day. Both themes use your PC’s local time.
+4. Enable **Defer changes while gaming** to postpone a switch during play. For an immediate preview, choose **Apply scheduled theme now**.
+
+[![The two red segments represent the same overnight DREAD schedule, split at midnight.](../assets/screenshots/schedule.webp)](../assets/screenshots/schedule.webp)
+
+*The two red segments represent the same overnight DREAD schedule, split at midnight.*
+
+**What happens if you pick another theme yourself?** Choose **resume at next transition** for a temporary change, **pause until resumed** to keep the schedule on hold across restarts, or **disable scheduling** to turn it off.
+
+### Save the setup as a profile
+
+Open **Profiles**, choose an empty slot, enter a name and select **Save current to slot**. To switch back later, select the slot and choose **Load selected**. You can keep up to six local profiles.
+
+[![Daily is loaded and marked Modified. Save to the same slot to update it, or select an empty slot to keep both versions.](../assets/screenshots/profiles.webp)](../assets/screenshots/profiles.webp)
+
+*Daily is loaded and marked Modified. Save to the same slot to update it, or select an empty slot to keep both versions.*
+
+Local profiles remember appearance, positions, both themes, start times, scheduling and pause states, gaming deferral and the manual override preference. Loading an active schedule selects the theme for the current time. Shortcuts and wallpaper slideshow preferences stay global.
+
+Older slots without a schedule leave your current schedule unchanged. To add one, load the slot, check the schedule and save it again. Import applies visual settings only.
+
+A profile does not back up notes or traffic totals. Keep a separate backup of the full data folder.
 
 ## 5. Horizon — Time and weather
 
@@ -155,6 +229,10 @@ Horizon is your clock and weather dashboard. Choose **Theme panel** for themed a
 When Windows denies location access, primary weather is suspended. A normal location recheck can overlap a weather refresh using previously usable coordinates. Cloud services, network conditions and Windows permissions can delay updates.
 
 ## 6. Meridian — Time reference
+
+[![Set a reference city and time to compare local times, then choose Copy times.](../assets/screenshots/meridian.webp)](../assets/screenshots/meridian.webp)
+
+*Set a reference city and time to compare local times, then choose Copy times.*
 
 Enable Meridian in Horizon's settings. Click the globe icon on Horizon to open the companion flyout.
 
@@ -178,6 +256,10 @@ Under Launchpad's Appearance choose **Floating Glass**, **Pure Floating** or **M
 Unlock Launchpad to reposition it; **lock it again to enable launching**. Hover over an icon to see its label.
 
 ### Add a shortcut
+
+[![Automatic suggests a computer icon for This PC. Choose Use icon, then save the shortcut.](../assets/screenshots/launchpad.webp)](../assets/screenshots/launchpad.webp)
+
+*Automatic suggests a computer icon for This PC. Choose Use icon, then save the shortcut.*
 
 1. In **Launchpad → Shortcuts**, choose Add or select an existing shortcut.
 2. Enter a name and choose a trusted target. Review any optional arguments (never include secrets).
@@ -215,6 +297,8 @@ Use **Diagnostic report** for a local preview of the values available to copy. R
 Enable CPU, GPU and RAM metrics, and GPU temperature where available. Open Storage to rescan drives and view available NVMe health, endurance and temperature. A missing value is unavailable, not zero. Driver and device support vary.
 
 Choose **Eco**, **Balanced** or **Performance** polling. Eco updates less frequently; Performance updates more often and can use more resources.
+
+Vitals lists a drive letter under physical storage only when a local volume and its disk identity can be verified. A virtual cloud drive should not appear under a physical SSD. Some legitimate volumes with unavailable identity information may also be omitted. Locally cached data still occupies space on its actual host volume.
 
 ### Relay — Network metrics
 
@@ -261,6 +345,10 @@ The card closes on pointer departure or after about four seconds. A VPN can rout
 
 ## 10. Resonance — Audio
 
+[![The full mixer separates the master output, microphone, media sessions and individual application volumes.](../assets/screenshots/resonance.webp)](../assets/screenshots/resonance.webp)
+
+*The full mixer separates the master output, microphone, media sessions and individual application volumes.*
+
 Use the full panel, desktop widget or pull tab. **Open with NEXUS** controls whether the full panel opens at startup. The Interaction page controls tab delay and idle appearance.
 
 - Select Windows output and input devices. Adjust master volume or mute; use the mixer for per-app volume and mute. An application explicitly routed to another device may keep using that device.
@@ -271,6 +359,10 @@ Use the full panel, desktop widget or pull tab. **Open with NEXUS** controls whe
 NEXUS uses device/session metadata and meter levels, not microphone recording. Volume, mute and routing changes are Windows or application settings and may remain changed after exit. Keep listening levels safe.
 
 ## 11. Memoir — Notes
+
+[![The Aa button opens the formatting toolbar. Check Saved locally before closing.](../assets/screenshots/memoir.webp)](../assets/screenshots/memoir.webp)
+
+*The Aa button opens the formatting toolbar. Check Saved locally before closing.*
 
 Open the Memoir pull tab or its configured shortcut. Notes are saved locally and remain readable as UTF-8 text outside NEXUS. Formatting is stored separately. Do not use Memoir as a password vault.
 
@@ -293,6 +385,10 @@ Wait for **Saved locally**. If saving fails, keep Memoir open, copy the text pri
 
 ## 12. Vesper — Power controls
 
+[![Sleep is selected. The countdown starts only after Confirm. Choose Cancel to dismiss the selection.](../assets/screenshots/vesper.webp)](../assets/screenshots/vesper.webp)
+
+*Sleep is selected. The countdown starts only after Confirm. Choose Cancel to dismiss the selection.*
+
 Vesper is an optional desktop-only pull tab for **Shut down**, **Sleep**, and **Restart**. It does not execute a system action on the first click.
 
 1. Enable Vesper under **Widgets → Vesper**, then expose the desktop and open the tab. Adjust scale, idle opacity (default 30%) and animation. Cancel any selected action before moving the tab.
@@ -305,17 +401,19 @@ The pending request clears on detected panel obstruction, session lock/suspend, 
 
 For a first safety check, choose an action and cancel **before confirmation**. No real shutdown is required to try the UI.
 
+Under Vesper → Interaction, hover delay controls how long the pointer must stay on the pull tab before it opens (0–2,000 ms, default 250 ms). Collapse delay controls how long the idle panel remains open after leaving the tab and panel (250–5,000 ms, default 1,600 ms). These settings do not alter the power confirmation or the countdown.
+
 ## 13. Gaming and application rules
 
 Open **System → Application rules** in the sidebar. Vitals has four tabs for Dashboard, Storage, Network and Polling.
 
-Open **System → Application rules**. Choose defaults for new registrations and manual selection, then configure each registered application:
+Choose **Detection & overlay** for automatic detection, manual mode, defaults, scale and network overlay settings. In **Registered**, scroll through applications with the wheel or the right-hand scrollbar. Column headings stay visible. Use the bin icon to remove a registration. The three checkbox columns control the following actions.
 
 - **Hide Resonance:** hides the pull tab/flyout for that foreground app.
 - **Hide Memoir:** hides its pull tab.
 - **Vitals overlay:** shows a compact in-game overlay.
 
-Highlighted actions are enabled. Explicit registrations override automatic detection; if multiple identities match, actions combine. Turn off all three for an explicit exception. Separate desktop widgets remain enabled. Vesper stays on the desktop.
+A checkmark enables that action. Explicit registrations override automatic detection; if multiple identities match, actions combine. Turn off all three for an explicit exception. Separate desktop widgets remain enabled. Vesper stays on the desktop.
 
 Automatic discovery recognises common Steam, Epic, GOG and Xbox game locations; its default applies to Vitals only. It can misidentify applications and launchers. Use **Installed** or **Running**, review the candidate, then Add. Up to 72 registrations are supported. Existing Gaming registrations and Resonance exclusions are imported on first load; matching paths merge. Review and restart once after upgrading.
 
@@ -328,7 +426,29 @@ Borderless and windowed games are intended targets; exclusive fullscreen or prot
 
 ## 14. Keyboard shortcuts and diagnostics
 
-Configure global keyboard combinations for opening Resonance/Control Centre, toggling Memoir, showing/hiding widgets, toggling position lock and changing wallpaper. Enable each action and record the combination. If Windows reports a conflict, choose another. Memoir editor shortcuts work only in the editor.
+### Set a shortcut
+
+Open **Control Centre → System → Shortcuts**. General, Memoir and Resonance also link here. Launchpad → Shortcuts still manages the apps in your dock.
+
+1. Select an action row. The editor starts listening. Hold at least two of Ctrl, Alt and Shift and press a letter, digit or F1–F11. Select the keycaps to record again. Avoid combinations used by your editor, games or recording software.
+2. Check the message below the keys. A duplicate names the other action. If Windows rejects a combination, try a different one. Windows cannot identify every shortcut used within other apps.
+3. For Memoir, Resonance and Vesper, select **Visibility** or **Quick access**. Turn **Enable shortcut** off to retain a binding without using it, or choose **Clear** to remove the binding. **Default** is available for Open Resonance and Toggle Memoir.
+4. Choose **Save** to apply the draft. **Cancel** or Esc abandons it. Check the action’s status after saving.
+5. Turn off **Enable global shortcuts** to pause assignments. **Reset shortcuts** asks for confirmation before clearing all bindings and Quick access choices.
+
+Fresh installations start unassigned. Existing assignments for opening Resonance and Control Centre, toggling Memoir or the position lock, showing or hiding widgets and changing wallpapers are retained. Memoir editing commands continue to work inside the editor.
+
+### Visibility and quick access
+
+| Action | Effect |
+|---|---|
+| Show / hide widgets | Temporarily hide desktop widgets and pull tabs on every display. Press again to return to the previous visible set. Individual toggles wait until the desktop is restored. |
+| Individual widget | Show or hide its configured desktop surfaces and replicas. Stacks reflow. A disabled widget stays disabled. Resonance includes its widget and tab. |
+| Memoir, Resonance or Vesper | Select the row, choose Visibility or Quick access and press Save. |
+| Quick access | Toggle an enabled pull-tab panel. The underlying widget must be visible. Application rules, desktop restrictions and the usual auto-dismiss rules still apply. The separate Open Resonance action opens the full window. |
+| Restore visibility | Clear all temporary hides, even if a binding was removed. Your saved widget choices still apply. |
+
+A new session clears temporary hides. Dismissed panels do not automatically reopen. Standalone windows, the game overlay and Control Centre are independent. Shortcuts cannot initiate a power action. While Vesper has an active request, its toggle and hide-all are blocked. Save Memoir edits before hiding. If saving fails, address the error before retrying. Finish dragging before using visibility actions.
 
 ### Measure resource usage
 Use Diagnostics when a widget stutters or consumes unexpected CPU/GPU. Ordinary users can leave capture off.
@@ -360,7 +480,7 @@ All paths below are relative to that data folder. Some appear only after use.
 |---|---|
 | `settings.ini` | Widgets, positions, locks, theme/font/scale, wallpaper and location choices, shortcuts and arguments, application rules, key combinations, network and power preferences |
 | `resonance.ini` | Audio device IDs, aliases, presentation and position preferences |
-| `profile-1.ini` to `profile-6.ini` | Visual presets; may contain local paths and location details |
+| `profile-1.ini` to `profile-6.ini` | Visual settings and theme schedules. May contain local paths and location details |
 | `Icons\mask-0.bin` to `mask-63.bin` | Managed monochrome icon copies |
 | `Memoir\index.ini` | Note IDs, order, titles and active note |
 | `Memoir\note_001.txt`, etc. | Readable UTF-8 note contents |
@@ -384,7 +504,7 @@ Outside this folder:
 
 **Restore or migrate:** Exit NEXUS, preserve the destination/current data folder, restore the matching complete backup, restart and check notes, settings, cities, devices, game paths, startup registration, fonts and image paths.
 
-**Rollback:** Exit the new app, make a separate backup of current data to preserve new notes, reopen the older program folder; if needed restore the backup taken with that version while both versions are closed. Older versions may ignore new settings. No automatic backward conversion is guaranteed.
+**To roll back**, exit NEXUS and make a separate copy of the latest data to preserve new notes. Restore the complete pre-upgrade data folder while both versions are closed, then launch the older executable.
 
 **Clean reset:** Disable startup and exit, rename the data folder instead of immediately deleting it, then relaunch. **Uninstall:** disable startup, exit, delete the program folder; remove the data folder only after preserving any needed notes or settings. Choose another Windows background first if using a managed wallpaper. Review exports, temporary copies and backups separately. Ordinary deletion is not secure erasure.
 

@@ -1,29 +1,26 @@
-# NEXUS v0.21.1 Beta
+# NEXUS v0.24.2 Beta
 
-Windows 11 x64 · Full portable ZIP · Unsigned · 2AM Tools
+Windows 11 x64 · Portable · Unsigned · 2AM Tools
 
-## Changes since v0.20.2
+**Upgrading from v0.21.1?** This version converts saved stack layouts. Open **General → Open settings folder**, save your notes and exit NEXUS from the tray. Back up the entire folder (usually `%LOCALAPPDATA%\NEXUS`) and keep the old program folder. Extract v0.24.2 separately. Both versions normally share the same data.
 
-- Place a widget on one display, show it across all displays or assign it to selected monitors. Open **Desktop → Layout management** to choose.
-- Create up to five stacks per display. Choose an anchor, direction and alignment, then adjust spacing and background opacity for each stack. A horizontal or vertical Launchpad can anchor a stack.
-- Drag guides reuse windows as you move widgets. Resonance now uses the same waveform icon across its views.
-- Choose which GPU Vitals monitors. Review the selected adapter and sensor availability in Local adapter status. Compatibility and Minimal modes reduce hardware polling.
-- Preview a diagnostic report locally and review its contents before copying it to the clipboard.
+## What changed since v0.21.1
 
-> **Multi-monitor support — Experimental**
->
-> You can move widgets between monitors, show them on all displays or assign them to selected screens. Each display supports up to five independent stacks. These features passed automated simulations. Testing on physical multi-monitor setups is still pending.
->
-> If you use multiple monitors, we welcome [feedback](https://github.com/ag-sudo/NEXUS-Releases/issues/new/choose) on mixed resolutions, different scaling settings, widget placement and what happens when you disconnect or reconnect a display.
+- **Place the anchor anywhere in a stack.** Set the order with Earlier and Later, then choose the widget you want to hold in place. Changing the anchor now preserves that order.
+- **Lock the desktop in one click.** Lock all applies immediately to eight items. Mixed means some are locked. Each stack also has its own lock.
+- **Start with Windows Default.** A fresh setup uses a dark theme with blue accents and keeps your wallpaper. Try Blue Hour from the wallpaper library. Upgrades retain existing choices.
+- **Save a schedule with a profile.** Local slots remember both themes, switch times, pause state and overrides. Older slots leave your current schedule alone until resaved. Imported profiles still apply visual settings only.
+- **Find controls faster.** The redesigned Control Centre groups settings into cards, adds a dedicated Shortcuts page and offers quick access to selected actions.
+- **Use the edges of the desktop.** Memoir, Vesper and Resonance have coordinated pull-tab animations. Adjust Vesper’s opening and collapse delays independently of its power countdown.
+- **Read storage details more reliably.** Vitals only assigns a drive letter to a physical disk when it can verify the mapping. Some volumes may be omitted.
 
-## Installation and upgrade
+> **Experimental multi-monitor support**  
+> Display assignments and replication have been tested in simulations. Physical multi-monitor testing remains open. [Tell us](https://github.com/ag-sudo/NEXUS-Releases/issues/new/choose) how widgets behave with different resolutions, scaling, screen positions and reconnects.
 
-Download the full portable ZIP and matching SHA-256 file. Save your notes, exit from the tray and back up the entire data folder, usually `%LOCALAPPDATA%\NEXUS`. Keep the old program folder. Verify the ZIP, extract into a separate folder and run `NEXUS\bin\NEXUS.exe` as a normal user. Confirm 0.21.1 in About. Review display assignments after the first layout conversion. To roll back, exit and restore your previous backup before launching the older version.
+## Install and recover
 
-## Known limitations
+Verify the full ZIP against the supplied SHA-256 file. Extract it and launch `NEXUS\bin\NEXUS.exe` as a normal user. Check About, the stack order and any scheduled themes. This unsigned, AI-assisted beta may contain errors. Keep independent backups.
 
-Replicated widgets share settings and content. Each tool has one interactive panel. Stacks can overlap if space is limited. Changing a dock or display port may require reassignment. GPU readings depend on hardware and drivers.
+**To roll back**, exit NEXUS and make a separate copy of the latest data to preserve new notes. Restore the complete pre-upgrade data folder while both versions are closed, then launch the older executable.
 
-This unsigned, AI-assisted beta can lose notes or settings. Keep backups and leave Windows security enabled.
-
-[User guide](https://github.com/ag-sudo/NEXUS-Releases/blob/v0.21.1/docs/USER_GUIDE.md) · [Support](https://github.com/ag-sudo/NEXUS-Releases/blob/v0.21.1/SUPPORT.md) · [Privacy](https://github.com/ag-sudo/NEXUS-Releases/blob/v0.21.1/docs/PRIVACY.md)
+[User guide](https://github.com/ag-sudo/NEXUS-Releases/blob/main/docs/USER_GUIDE.md) · [Support](https://github.com/ag-sudo/NEXUS-Releases/blob/main/SUPPORT.md) · [Privacy](https://github.com/ag-sudo/NEXUS-Releases/blob/main/docs/PRIVACY.md)
